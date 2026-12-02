@@ -3,66 +3,192 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="News - Biringan State University">
+  <meta name="theme-color" content="#4B1B6F">
   <title>News - Biringan State University</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header>
-  <nav class="nav">
-    <a href="index.html" class="brand">
-      <div class="seal">BSU</div>
-      <div><strong>Biringan State University</strong><span>The Mythical Engineering University</span></div>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- Utility bar -->
+<div class="utility">
+  <div class="wrap">
+    <nav aria-label="Utility">
+      <a href="#">Faculty &amp; staff</a>
+      <a href="#">University news</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <form class="search" role="search" id="siteSearch">
+      <input type="search" id="searchInput" aria-label="Search the university website" placeholder="Search the university website">
+      <button type="submit">Go</button>
+    </form>
+  </div>
+</div>
+<div class="search-results" id="searchResults" aria-live="polite">
+  <ul id="searchList"></ul>
+</div>
+
+<!-- Header -->
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <span class="seal" aria-hidden="true">B</span>
+      <span>
+        <strong>Biringan State University</strong>
+        <small>The Mythical Engineering University</small>
+      </span>
     </a>
-    <input type="checkbox" id="nav-toggle" class="nav-toggle">
-    <label for="nav-toggle" class="menu-btn">☰ Menu</label>
-    <ul class="nav-links">
-      <li><a href="index.html">Home</a></li>
-      <li><a href="about.html">About</a></li>
-      <li><a href="admissions.html">Admissions</a></li>
-      <li><a href="academics.html">Academics</a></li>
-      <li><a href="faculty.html">Faculty</a></li>
-      <li><a href="student-life.html">Student Life</a></li>
-      <li><a href="news.html" class="active">News</a></li>
-      <li><span class="nav-disabled">Contact</span></li>
-      <li><a href="admissions.html" class="apply">Apply</a></li>
-    </ul>
-  </nav>
+    <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mainNav">☰ Menu</button>
+    <nav class="main-nav" id="mainNav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="admissions.html">Admissions</a>
+      <a href="academics.html">Academics</a>
+      <a href="faculty.html">Faculty</a>
+      <a href="student-life.html">Student Life</a>
+      <a href="news.html" class="active">News</a>
+      <a href="contact.html">Contact</a>
+      <a href="admissions.html" class="apply">Apply</a>
+    </nav>
+  </div>
 </header>
-<main>
-  <section class="hero">
+
+<!-- Page header -->
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="index.html">Home</a> / News
+    </nav>
+    <div class="page-eyebrow">News &amp; Events</div>
     <h1>News and Announcements</h1>
     <p>Stories from the halls of Biringan.</p>
-  </section>
+  </div>
+  <div class="page-hero-art" aria-hidden="true"></div>
+</div>
 
+<main id="main">
+
+  <!-- News list -->
   <section class="block">
     <div class="wrap">
-      <div class="label">News and Announcements</div>
-      <div class="news-item"><div class="date">December 5, 2026</div><h3>Engineering Week: The Bridge of Ages</h3><p>Students showcase bridge designs built to withstand the strongest typhoon winds in our simulation lab.</p></div>
-      <div class="news-item"><div class="date">December 12, 2026</div><h3>Sarimanok Innovation Fair</h3><p>Teams present prototypes for clean energy and disaster-ready homes to a panel of industry mentors.</p></div>
-      <div class="news-item"><div class="date">January 15, 2027</div><h3>Enrollment Now Open</h3><p>Applications for the next academic year are open. Secure your place before the moon rises on the deadline.</p></div>
-      <div class="pager">
-        <a href="news.html" class="current">1</a>
-        <a href="news.html">2</a>
-        <a href="news.html">3</a>
-        <a href="news.html">Next →</a>
+      <div class="sec-head">
+        <div class="eyebrow">News and Announcements</div>
+        <h2>Latest from campus</h2>
+      </div>
+      <div class="feature-cards">
+        <div class="feature-card">
+          <div style="font-size: 0.78rem; color: var(--purple-700); text-transform: uppercase; letter-spacing: 1px; font-weight: bold; margin-bottom: 8px;">December 5, 2026</div>
+          <h3>Engineering Week: The Bridge of Ages</h3>
+          <p>Students showcase bridge designs built to withstand the strongest typhoon winds in our simulation lab.</p>
+        </div>
+        <div class="feature-card">
+          <div style="font-size: 0.78rem; color: var(--purple-700); text-transform: uppercase; letter-spacing: 1px; font-weight: bold; margin-bottom: 8px;">December 12, 2026</div>
+          <h3>Sarimanok Innovation Fair</h3>
+          <p>Teams present prototypes for clean energy and disaster-ready homes to a panel of industry mentors.</p>
+        </div>
+        <div class="feature-card">
+          <div style="font-size: 0.78rem; color: var(--purple-700); text-transform: uppercase; letter-spacing: 1px; font-weight: bold; margin-bottom: 8px;">January 15, 2027</div>
+          <h3>Enrollment Now Open</h3>
+          <p>Applications for the next academic year are open. Secure your place before the moon rises on the deadline.</p>
+        </div>
+      </div>
+
+      <!-- Pager -->
+      <div style="display: flex; gap: 8px; justify-content: center; margin-top: 28px; flex-wrap: wrap;">
+        <a href="news.html" class="btn btn-gold">1</a>
+        <a href="news.html" class="btn btn-outline-purple">2</a>
+        <a href="news.html" class="btn btn-outline-purple">3</a>
+        <a href="news.html" class="btn btn-outline-purple">Next →</a>
       </div>
     </div>
   </section>
+
 </main>
-<footer>
-  <h3>Biringan State University</h3>
-  <p><em>The Mythical Engineering University</em></p>
-  <p>
-    <a href="index.html">Home</a> ·
-    <a href="about.html">About</a> ·
-    <a href="admissions.html">Admissions</a> ·
-    <a href="academics.html">Academics</a> ·
-    <a href="faculty.html">Faculty</a> ·
-    <a href="student-life.html">Student Life</a> ·
-    <a href="news.html">News</a> ·
-    <a href="contact.html">Contact</a>
-  </p>
-  <p style="margin-top:10px;">© 2026 Biringan State University. Built with the spirit of bayanihan.</p>
+
+<!-- Footer -->
+<footer class="site">
+  <div class="wrap">
+    <div class="grid">
+      <div class="footer-brand">
+        <strong>Biringan State University</strong><br>
+        <em>The Mythical Engineering University</em>
+        <p style="margin-top:12px">Where engineers are forged with the wisdom of the diwata, the courage of the bayani, and the sparks of the sarimanok.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="admissions.html">Admissions</a></li>
+          <li><a href="academics.html">Academics</a></li>
+          <li><a href="faculty.html">Faculty</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Campus</h4>
+        <ul>
+          <li><a href="student-life.html">Student Life</a></li>
+          <li><a href="news.html">News</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Visit us</h4>
+        <ul>
+          <li><span class="placeholder">Add address</span></li>
+          <li><span class="placeholder">Add phone</span></li>
+          <li><span class="placeholder">Add email</span></li>
+          <li><span class="placeholder">Add office hours</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyright">© 2026 Biringan State University. Built with the spirit of bayanihan.</div>
+  </div>
 </footer>
+
+<script>
+  // Mobile menu
+  const toggle = document.getElementById('menuToggle');
+  const nav = document.getElementById('mainNav');
+  toggle.addEventListener('click', () => {
+    const open = nav.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open);
+  });
+
+  // Site search
+  const items = [
+    { t: 'Home', u: 'index.html' },
+    { t: 'About', u: 'about.html' },
+    { t: 'Admissions: requirements, fees, and deadlines', u: 'admissions.html' },
+    { t: 'Academics: our five engineering programs', u: 'academics.html' },
+    { t: 'Faculty', u: 'faculty.html' },
+    { t: 'Student Life: clubs, events, and the photo gallery', u: 'student-life.html' },
+    { t: 'News: Bulan Night, Alamat writing contest, and Bayani Fest', u: 'news.html' },
+    { t: 'Contact', u: 'contact.html' }
+  ];
+  const form = document.getElementById('siteSearch');
+  const input = document.getElementById('searchInput');
+  const box = document.getElementById('searchResults');
+  const list = document.getElementById('searchList');
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const q = input.value.trim().toLowerCase();
+    list.innerHTML = '';
+    if (!q) { box.classList.remove('open'); return; }
+    const hits = items.filter(i => i.t.toLowerCase().includes(q));
+    if (hits.length === 0) {
+      list.innerHTML = '<li>No results for "' + q.replace(/</g, '&lt;') + '".</li>';
+    } else {
+      hits.forEach(h => {
+        const li = document.createElement('li');
+        const a = document.createElement('a');
+        a.href = h.u; a.textContent = h.t;
+        li.appendChild(a); list.appendChild(li);
+      });
+    }
+    box.classList.add('open');
+  });
+</script>
 </body>
 </html>
