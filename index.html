@@ -445,18 +445,23 @@
     cursor: pointer; font-size: 0.9rem; line-height: 1;
   }
   .helper-creature {
-    width: 100px; height: 120px; padding: 0; border: none; background: none;
+    width: 180px; height: 143px; padding: 0; border: none; background: none;
     cursor: pointer; animation: helper-bob 3s ease-in-out 1.1s infinite;
+    filter: drop-shadow(0 6px 0 rgba(20, 8, 28, 0.35));
   }
-  .helper-creature svg { width: 100%; height: 100%; transition: transform 0.2s ease; }
-  .helper-creature:hover svg { transform: scale(1.06); }
+  .helper-creature svg {
+    width: 100%; height: 100%; display: block;
+    transition: transform 0.2s ease;
+  }
+  .helper-creature:hover svg { transform: scale(1.04); }
+  .helper-creature:focus-visible { outline: 2px dashed var(--gold-500); outline-offset: 4px; }
   @keyframes helper-bob {
     0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-6px); }
+    50% { transform: translateY(-8px); }
   }
   @media (max-width: 600px) {
     .helper { right: 12px; bottom: 12px; }
-    .helper-creature { width: 76px; height: 92px; }
+    .helper-creature { width: 130px; height: 103px; }
   }
 </style>
 </head>
@@ -762,49 +767,47 @@
     box.classList.add('open');
   });
 
-  // Floating helper creature
-  // Pixel art: left half of each row (10 pixels). The right half is mirrored automatically.
-  // "." is transparent.
+  // Floating helper creature: manananggal pixel art
+  // Each row is the LEFT HALF (12 pixels). The right half is mirrored automatically.
+  // "." is transparent. Final sprite is 24 x 19 pixels.
   const LEFT_HALVES = [
-    "..........",
-    "....kkkkkk",
-    "...kHHHHHH",
-    "..kHHHHHHH",
-    "wkHHHSSSSS",
-    "wwkHSSGSSS",
-    "WwkHSSSSSS",
-    "WWkHSSRRSS",
-    "WWwkHHSSSS",
-    "WWWwkHSSSS",
-    "wWWkkSSSSS",
-    "wWkSSSSSSS",
-    "wkSSSSSSSS",
-    "kSSSSSSSSS",
-    "kSSSSSSSSS",
-    "kkNNNNNNNN",
-    ".kNNNNNNNN",
-    "..kNNNNNNN",
-    "..kNkNNNNN",
-    "...kNkNNNN",
-    "....kNkNNN",
-    ".....kNkNN",
-    "......kNkN",
-    ".......kNk"
+    "kk..........", //  0  wing tips
+    "kWk.........", //  1
+    "kWWk........", //  2
+    "kWWWkk......", //  3
+    "kWBWWWkk....", //  4  bone highlight in wings
+    "kWBWWWkkkkkk", //  5  top of head
+    "kWWBWWkHHHHH", //  6  hair
+    "kWWWBWkHHSSS", //  7  face begins
+    "kWWWWWkHSGSS", //  8  glowing eyes
+    "kWWWWWkHSSLS", //  9  lips
+    "kWWWkkHHHSSS", // 10  chin, hair framing face
+    "kWWkSSSSSSSS", // 11  shoulders
+    "kkSSSSSSSSSS", // 12  torso
+    "kkkkkkkkkkkk", // 13  waist cut: lower body left behind
+    "........kRRR", // 14  entrails
+    "........RdRR", // 15
+    "........R.dR", // 16
+    "........d...", // 17
+    "........R..."  // 18
   ];
   const MANANANGGAL = LEFT_HALVES.map(r => r + r.split('').reverse().join(''));
 
   const PALETTE = {
     k: '#120818', // outline
+    W: '#7b3fb0', // wing membrane
+    B: '#b89ee0', // wing bone highlight
     H: '#1d0f2e', // hair
     S: '#f0b890', // skin
     G: '#ffd84d', // glowing eyes
-    R: '#c0272d', // lips
-    W: '#7b3fb0', // wing
-    w: '#3e1d62', // wing shadow
-    N: '#d9c7e8'  // pale entrails
+    L: '#e0606a', // lips
+    R: '#c0272d', // entrails
+    d: '#7a1419'  // entrails shadow
   };
 
   function pixelSVG(rows) {
+    const h = rows.length;
+    const w = rows[0].length;
     let rects = '';
     rows.forEach((row, y) => {
       [...row].forEach((ch, x) => {
@@ -813,7 +816,7 @@
         }
       });
     });
-    return `<svg viewBox="0 0 20 24" shape-rendering="crispEdges" aria-hidden="true">${rects}</svg>`;
+    return `<svg viewBox="0 0 ${w} ${h}" shape-rendering="crispEdges" aria-hidden="true">${rects}</svg>`;
   }
 
   document.getElementById('helperIcon').innerHTML = pixelSVG(MANANANGGAL);
