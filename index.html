@@ -202,7 +202,7 @@
     background-image:
       radial-gradient(circle at 50% 30%, rgba(212, 164, 55, 0.18), transparent 60%),
       linear-gradient(rgba(42, 15, 64, 0.82), rgba(42, 15, 64, 0.9)),
-      url('hero.jpg');
+      url('hero-bg.jpg');
     background-size: cover;
     background-position: center;
   }
@@ -293,6 +293,30 @@
   }
   .program h3 { margin: 0 0 6px; color: var(--gold-300); font-size: 1.05rem; }
   .program p { margin: 0; color: #d8cbe8; font-size: 0.92rem; }
+
+  /* Colleges & programs (screenshot layout) */
+  .college-label {
+    font-size: 0.75rem; letter-spacing: 1.5px; text-transform: uppercase;
+    color: var(--purple-700); font-weight: bold; margin: 0 0 22px;
+  }
+  .college-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 22px;
+  }
+  .college-card {
+    background: var(--white); border-radius: 10px; padding: 22px;
+    border: 1px solid #e6dcef; border-top: 4px solid var(--purple-700);
+    box-shadow: 0 4px 14px rgba(42, 15, 64, 0.08);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-top-color 0.25s ease;
+  }
+  .college-card:hover {
+    transform: translateY(-4px);
+    border-top-color: var(--gold-500);
+    box-shadow: 0 10px 24px rgba(212, 164, 55, 0.35);
+  }
+  .college-card h3 { font-size: 1.05rem; margin: 0 0 8px; color: var(--ink); line-height: 1.35; }
+  .college-card .tagline { font-style: italic; font-size: 0.88rem; color: var(--purple-500); margin: 0 0 10px; }
+  .college-card p { margin: 0; color: #5a4d6b; font-size: 0.93rem; }
+  .college-grid + .sec-link { display: inline-block; margin-top: 36px; }
 
   /* Student life band */
   .campus-band {
@@ -489,22 +513,24 @@
         <div class="feature-card"><h3>Bayani</h3><p>Engineers forged with the courage of the bayani.</p></div>
         <div class="feature-card"><h3>Sarimanok</h3><p>Engineers forged with the sparks of the sarimanok.</p></div>
       </div>
-      <a class="sec-link" href="academics.html">Explore programs →</a>
     </div>
   </section>
 
   <!-- Programs -->
   <section class="block" style="background: var(--purple-100);">
     <div class="wrap">
-      <h2>Find your path</h2>
-      <p class="lead">Our five engineering programs.</p>
-      <div class="programs">
-        <div class="program"><h3>Program 1</h3><p class="placeholder">Add name and description</p></div>
-        <div class="program"><h3>Program 2</h3><p class="placeholder">Add name and description</p></div>
-        <div class="program"><h3>Program 3</h3><p class="placeholder">Add name and description</p></div>
-        <div class="program"><h3>Program 4</h3><p class="placeholder">Add name and description</p></div>
-        <div class="program"><h3>Program 5</h3><p class="placeholder">Add name and description</p></div>
+      <div class="sec-head" style="margin-bottom: 36px;">
+        <div class="eyebrow">Academics</div>
+        <h2>Find Your Path</h2>
       </div>
+      <div class="college-grid">
+        <div class="college-card"><h3>🏫 BS Witchcraft (Mangkukulam Track)</h3><p class="tagline">Inspired by the Bahay Kubo and the builders of old.</p><p>Roads, bridges, and buildings that withstand earthquakes and floods.</p></div>
+        <div class="college-card"><h3>⚡ BA Pag-aanting</h3><p class="tagline">Harnessing the power of Kidlat, the lightning spirit.</p><p>Power systems, electronics, and renewable energy for every barangay.</p></div>
+        <div class="college-card"><h3>⚙️ Bachelor in Kapre Forestry and Smoke Management</h3><p class="tagline">Crafted with the strength of the Bulul guardians.</p><p>Machines and systems that power farms, factories, and ships.</p></div>
+        <div class="college-card"><h3>💻 BS Engkanto Diplomacy</h3><p class="tagline">Guided by the Diwata of the Digital Stream.</p><p>Smart devices and intelligent systems for everyday life.</p></div>
+        <div class="college-card"><h3>🌿 BS Tikbalang Navigation and Disorientation Studies</h3><p class="tagline">Protected by the Anito of the Forest and the Sea.</p><p>Protecting water, air, and land from the Bakunawa's hunger.</p></div>
+      </div>
+      <a class="sec-link" href="academics.html">Explore programs →</a>
     </div>
   </section>
 
