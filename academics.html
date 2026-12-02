@@ -3,77 +3,226 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Academics - Biringan State University">
+  <meta name="theme-color" content="#4B1B6F">
   <title>Academics - Biringan State University</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header>
-  <nav class="nav">
-    <a href="index.html" class="brand">
-      <div class="seal">BSU</div>
-      <div><strong>Biringan State University</strong><span>The Mythical Engineering University</span></div>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- Utility bar -->
+<div class="utility">
+  <div class="wrap">
+    <nav aria-label="Utility">
+      <a href="#">Faculty &amp; staff</a>
+      <a href="#">University news</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <form class="search" role="search" id="siteSearch">
+      <input type="search" id="searchInput" aria-label="Search the university website" placeholder="Search the university website">
+      <button type="submit">Go</button>
+    </form>
+  </div>
+</div>
+<div class="search-results" id="searchResults" aria-live="polite">
+  <ul id="searchList"></ul>
+</div>
+
+<!-- Header -->
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <span class="seal" aria-hidden="true">B</span>
+      <span>
+        <strong>Biringan State University</strong>
+        <small>The Mythical Engineering University</small>
+      </span>
     </a>
-    <input type="checkbox" id="nav-toggle" class="nav-toggle">
-    <label for="nav-toggle" class="menu-btn">☰ Menu</label>
-    <ul class="nav-links">
-      <li><a href="index.html">Home</a></li>
-      <li><a href="about.html">About</a></li>
-      <li><a href="admissions.html">Admissions</a></li>
-      <li><a href="academics.html" class="active">Academics</a></li>
-      <li><a href="faculty.html">Faculty</a></li>
-      <li><a href="student-life.html">Student Life</a></li>
-      <li><a href="news.html">News</a></li>
-      <li><span class="nav-disabled">Contact</span></li>
-      <li><a href="admissions.html" class="apply">Apply</a></li>
-    </ul>
-  </nav>
+    <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mainNav">☰ Menu</button>
+    <nav class="main-nav" id="mainNav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="admissions.html">Admissions</a>
+      <a href="academics.html" class="active">Academics</a>
+      <a href="faculty.html">Faculty</a>
+      <a href="student-life.html">Student Life</a>
+      <a href="news.html">News</a>
+      <a href="contact.html">Contact</a>
+      <a href="admissions.html" class="apply">Apply</a>
+    </nav>
+  </div>
 </header>
-<main>
-  <section class="hero">
+
+<!-- Page header -->
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="index.html">Home</a> / Academics
+    </nav>
+    <div class="page-eyebrow">Academics</div>
     <h1>Academics</h1>
     <p>Five engineering programs, each named after a figure from Philippine folklore.</p>
-  </section>
+  </div>
+  <div class="page-hero-art" aria-hidden="true"></div>
+</div>
 
+<main id="main">
+
+  <!-- Colleges and programs -->
   <section class="block">
     <div class="wrap">
-      <div class="label">Colleges and Programs</div>
-      <div class="grid">
-        <div class="card"><h3>🏗️ BS Witchcraft (Mangkukulam Track)</h3><p class="myth">Inspired by the Bahay Kubo and the builders of old.</p><p>Roads, bridges, and buildings that withstand earthquakes and floods.</p></div>
-        <div class="card"><h3>⚡ BA Pag-aanting</h3><p class="myth">Harnessing the power of Kidlat, the lightning spirit.</p><p>Power systems, electronics, and renewable energy for every barangay.</p></div>
-        <div class="card"><h3>⚙️ Bachelor in Kapre Forestry and Smoke Management</h3><p class="myth">Crafted with the strength of the Bulul guardians.</p><p>Machines and systems that power farms, factories, and ships.</p></div>
-        <div class="card"><h3>💻 BS Engkanto Diplomacy</h3><p class="myth">Guided by the Diwata of the Digital Stream.</p><p>Smart devices and intelligent systems for everyday life.</p></div>
-        <div class="card"><h3>🌿 BS Tikbalang Navigation and Disorientation Studies/h3><p class="myth">Protected by the Anito of the Forest and the Sea.</p><p>Protecting water, air, and land from the Bakunawa's hunger.</p></div>
+      <div class="sec-head">
+        <div class="eyebrow">Colleges and Programs</div>
+        <h2>Find your path</h2>
+      </div>
+      <div class="college-grid">
+        <div class="college-card">
+          <h3>🏗️ BS Witchcraft (Mangkukulam Track)</h3>
+          <p class="tagline">Inspired by the Bahay Kubo and the builders of old.</p>
+          <p>Roads, bridges, and buildings that withstand earthquakes and floods.</p>
+        </div>
+        <div class="college-card">
+          <h3>⚡ BA Pag-aanting</h3>
+          <p class="tagline">Harnessing the power of Kidlat, the lightning spirit.</p>
+          <p>Power systems, electronics, and renewable energy for every barangay.</p>
+        </div>
+        <div class="college-card">
+          <h3>⚙️ Bachelor in Kapre Forestry and Smoke Management</h3>
+          <p class="tagline">Crafted with the strength of the Bulul guardians.</p>
+          <p>Machines and systems that power farms, factories, and ships.</p>
+        </div>
+        <div class="college-card">
+          <h3>💻 BS Engkanto Diplomacy</h3>
+          <p class="tagline">Guided by the Diwata of the Digital Stream.</p>
+          <p>Smart devices and intelligent systems for everyday life.</p>
+        </div>
+        <div class="college-card">
+          <h3>🌿 BS Tikbalang Navigation and Disorientation Studies</h3>
+          <p class="tagline">Protected by the Anito of the Forest and the Sea.</p>
+          <p>Protecting water, air, and land from the Bakunawa's hunger.</p>
+        </div>
       </div>
     </div>
   </section>
 
+  <!-- Course list -->
   <section class="block alt">
     <div class="wrap">
-      <div class="label">Course List</div>
-      <ul class="rows">
-        <li><span>CE 101 - Engineering Drawing</span><span>3 units</span></li>
-        <li><span>EE 102 - Circuit Theory</span><span>3 units</span></li>
-        <li><span>ME 103 - Statics and Dynamics</span><span>3 units</span></li>
-        <li><span>CS 104 - Programming Fundamentals</span><span>3 units</span></li>
-        <li><span>EV 105 - Environmental Science</span><span>3 units</span></li>
-      </ul>
+      <div class="sec-head">
+        <div class="eyebrow">Course List</div>
+        <h2>First-year courses</h2>
+      </div>
+      <div class="feature-cards">
+        <div class="feature-card">
+          <h3>CE 101 - Engineering Drawing</h3>
+          <p>3 units</p>
+        </div>
+        <div class="feature-card">
+          <h3>EE 102 - Circuit Theory</h3>
+          <p>3 units</p>
+        </div>
+        <div class="feature-card">
+          <h3>ME 103 - Statics and Dynamics</h3>
+          <p>3 units</p>
+        </div>
+        <div class="feature-card">
+          <h3>CS 104 - Programming Fundamentals</h3>
+          <p>3 units</p>
+        </div>
+        <div class="feature-card">
+          <h3>EV 105 - Environmental Science</h3>
+          <p>3 units</p>
+        </div>
+      </div>
     </div>
   </section>
+
 </main>
-<footer>
-  <h3>Biringan State University</h3>
-  <p><em>The Mythical Engineering University</em></p>
-  <p>
-    <a href="index.html">Home</a> ·
-    <a href="about.html">About</a> ·
-    <a href="admissions.html">Admissions</a> ·
-    <a href="academics.html">Academics</a> ·
-    <a href="faculty.html">Faculty</a> ·
-    <a href="student-life.html">Student Life</a> ·
-    <a href="news.html">News</a> ·
-    <a href="contact.html">Contact</a>
-  </p>
-  <p style="margin-top:10px;">© 2026 Biringan State University. Built with the spirit of bayanihan.</p>
+
+<!-- Footer -->
+<footer class="site">
+  <div class="wrap">
+    <div class="grid">
+      <div class="footer-brand">
+        <strong>Biringan State University</strong><br>
+        <em>The Mythical Engineering University</em>
+        <p style="margin-top:12px">Where engineers are forged with the wisdom of the diwata, the courage of the bayani, and the sparks of the sarimanok.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="admissions.html">Admissions</a></li>
+          <li><a href="academics.html">Academics</a></li>
+          <li><a href="faculty.html">Faculty</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Campus</h4>
+        <ul>
+          <li><a href="student-life.html">Student Life</a></li>
+          <li><a href="news.html">News</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Visit us</h4>
+        <ul>
+          <li><span class="placeholder">Add address</span></li>
+          <li><span class="placeholder">Add phone</span></li>
+          <li><span class="placeholder">Add email</span></li>
+          <li><span class="placeholder">Add office hours</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyright">© 2026 Biringan State University. Built with the spirit of bayanihan.</div>
+  </div>
 </footer>
+
+<script>
+  // Mobile menu
+  const toggle = document.getElementById('menuToggle');
+  const nav = document.getElementById('mainNav');
+  toggle.addEventListener('click', () => {
+    const open = nav.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open);
+  });
+
+  // Site search
+  const items = [
+    { t: 'Home', u: 'index.html' },
+    { t: 'About', u: 'about.html' },
+    { t: 'Admissions: requirements, fees, and deadlines', u: 'admissions.html' },
+    { t: 'Academics: our five engineering programs', u: 'academics.html' },
+    { t: 'Faculty', u: 'faculty.html' },
+    { t: 'Student Life: clubs, events, and the photo gallery', u: 'student-life.html' },
+    { t: 'News: Bulan Night, Alamat writing contest, and Bayani Fest', u: 'news.html' },
+    { t: 'Contact', u: 'contact.html' }
+  ];
+  const form = document.getElementById('siteSearch');
+  const input = document.getElementById('searchInput');
+  const box = document.getElementById('searchResults');
+  const list = document.getElementById('searchList');
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const q = input.value.trim().toLowerCase();
+    list.innerHTML = '';
+    if (!q) { box.classList.remove('open'); return; }
+    const hits = items.filter(i => i.t.toLowerCase().includes(q));
+    if (hits.length === 0) {
+      list.innerHTML = '<li>No results for "' + q.replace(/</g, '&lt;') + '".</li>';
+    } else {
+      hits.forEach(h => {
+        const li = document.createElement('li');
+        const a = document.createElement('a');
+        a.href = h.u; a.textContent = h.t;
+        li.appendChild(a); list.appendChild(li);
+      });
+    }
+    box.classList.add('open');
+  });
+</script>
 </body>
 </html>
