@@ -720,9 +720,16 @@
     <button class="helper-close" id="helperClose" aria-label="Close message">×</button>
     Anong Kailangan Mo?
   </div>
-  <button class="helper-creature" id="helperToggle" aria-label="Show helper message">
+  <div class="helper" id="helper">
+  <input type="checkbox" id="helper-toggle" class="helper-toggle" checked>
+  <div class="helper-bubble">
+    <label for="helper-toggle" class="helper-close" aria-label="Close message">×</label>
+    Anong Kailangan Mo?
+  </div>
+  <label for="helper-toggle" class="helper-creature" aria-label="Show or hide helper message">
     <img src="manananggal.png" alt="Manananggal helper">
-  </button>
+  </label>
+</div>
 </div>
 
 <script>
