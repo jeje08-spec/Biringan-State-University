@@ -496,11 +496,13 @@
   display: none !important;
 }
 .helper-bubble {
-  position: relative; max-width: 230px;
-  background: var(--white); color: var(--ink);
-  border: 2px solid var(--gold-500); border-radius: 14px 14px 4px 14px;
-  padding: 12px 16px; box-shadow: var(--shadow); font-size: 0.95rem;
+  position: relative;
+  min-width: 200px; max-width: 260px;
+  padding: 16px 20px 34px;
+  color: var(--ink); font-size: 0.95rem;
+  background: url('bubble.svg') no-repeat center / 100% 100%;
   animation: bubble-in 0.4s ease 1.4s both;
+}
 }
 .helper-toggle:not(:checked) ~ .helper-bubble { display: none; }
 .helper-close {
