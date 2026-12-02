@@ -234,3 +234,67 @@ footer a { color: var(--gold-light); }
 .faculty-grid .card{break-inside:avoid;margin-bottom:18px;text-align:center}
 .faculty-grid .tile{display:block;min-height:0;background:none;font-size:inherit}
 .faculty-grid .tile img{width:100%;height:auto;border-radius:var(--radius);display:block}
+
+.page-hero {
+  position: relative;
+  overflow: hidden;
+  background: var(--purple-900);
+  color: var(--white);
+  min-height: 340px;
+  display: flex;
+  align-items: center;
+}
+.page-hero-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 1100px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 56px 20px;
+}
+.crumbs {
+  font-size: 0.85rem;
+  color: #cbb8e0;
+  margin-bottom: 28px;
+}
+.crumbs a { color: var(--white); font-weight: bold; }
+.crumbs a:hover { color: var(--gold-300); }
+.page-eyebrow {
+  display: flex; align-items: center; gap: 10px;
+  font-size: 0.75rem; font-weight: bold; letter-spacing: 1.5px;
+  text-transform: uppercase; color: var(--gold-300);
+  margin-bottom: 14px;
+}
+.page-eyebrow::before {
+  content: ""; width: 26px; height: 3px; background: var(--gold-500);
+}
+.page-hero h1 {
+  font-size: clamp(2rem, 4.5vw, 3.2rem);
+  line-height: 1.15;
+  margin: 0 0 18px;
+  max-width: 620px;
+}
+.page-hero p {
+  margin: 0;
+  max-width: 480px;
+  color: #ebe1f7;
+  font-size: 1.05rem;
+}
+/* Diagonal stripes on the right: white line, purple band, gold panel */
+.page-hero-art {
+  position: absolute;
+  top: 0; right: 0; bottom: 0;
+  width: 45%;
+  background: linear-gradient(
+    105deg,
+    transparent 0 18%,
+    var(--white) 18% 20%,
+    var(--purple-700) 20% 25%,
+    var(--gold-500) 25% 100%
+  );
+  z-index: 1;
+}
+@media (max-width: 860px) {
+  .page-hero { min-height: 260px; }
+  .page-hero-art { width: 30%; opacity: 0.5; }
+}
