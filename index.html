@@ -333,22 +333,32 @@
     position: absolute !important;
     display: none !important;
   }
-  .helper-bubble {
+ .helper-bubble {
     position: relative; max-width: 230px;
     background: var(--white); color: var(--ink);
-    border: 2px solid var(--gold-500); border-radius: 14px 14px 4px 14px;
-    padding: 12px 16px; box-shadow: var(--shadow); font-size: 0.95rem;
+    border: none; border-radius: 40px;
+    padding: 22px 24px;
+    font-size: 0.95rem;
+    filter:
+      drop-shadow(2px 0 0 var(--gold-500))
+      drop-shadow(-2px 0 0 var(--gold-500))
+      drop-shadow(0 2px 0 var(--gold-500))
+      drop-shadow(0 -2px 0 var(--gold-500))
+      drop-shadow(0 6px 10px rgba(42, 15, 64, 0.2));
     animation: bubble-in 0.4s ease 1.4s both;
   }
-  .helper-bubble {
-    margin-right: 150px;
+  .helper-bubble::before,
+  .helper-bubble::after {
+    content: ""; position: absolute;
+    background: var(--white); border-radius: 50%;
   }
-  .helper-toggle:not(:checked) ~ .helper-bubble { display: none; }
-  .helper-close {
-    position: absolute; top: -10px; right: -10px;
-    width: 26px; height: 26px; border-radius: 50%;
-    background: var(--purple-700); color: var(--white);
-    cursor: pointer; font-size: 0.9rem; line-height: 26px; text-align: center;
+  .helper-bubble::before {
+    width: 90px; height: 90px;
+    top: -42px; left: 22px;
+  }
+  .helper-bubble::after {
+    width: 70px; height: 70px;
+    top: -30px; right: 26px;
   }
   .helper-creature {
     display: block; cursor: pointer;
