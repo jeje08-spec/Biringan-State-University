@@ -563,3 +563,10 @@ body.student-life section.events .feature-cards,
 body.student-life section.events .feature-card {
   display: none !important;
 }
+
+/* Dark heading text on the "All year long" section */
+body.student-life section.block.events h2,
+body.student-life section.block.events .eyebrow {
+  color: var(--purple-900);
+  text-shadow: none;
+}
