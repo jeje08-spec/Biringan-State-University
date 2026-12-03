@@ -551,7 +551,7 @@ body.student-life .feature-card {
 
 /* Slightly transparent "All year long" section */
 body.student-life section.events {
-  background: rgba(241, 232, 248, 0.5) !important;
+  background: transparent !important;
 }
 
 /* Readable paragraph text on that section */
