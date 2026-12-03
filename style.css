@@ -525,14 +525,14 @@
   .helper-creature img { width: 150px; }
 }
 
-/* Full-page picture as the background */
+/* Full-page picture background, Student Life page only */
 body.student-life {
   background: url("student-life.jpg") center/cover no-repeat fixed;
   min-height: 100vh;
 }
 
-/* Let the picture show through the sections */
-main,
-section {
+/* Let the picture show through the sections on this page only */
+body.student-life main,
+body.student-life section {
   background: transparent;
 }
