@@ -503,7 +503,6 @@
   background: url('bubble.svg') no-repeat center / 100% 100%;
   animation: bubble-in 0.4s ease 1.4s both;
 }
-}
 .helper-toggle:not(:checked) ~ .helper-bubble { display: none; }
 .helper-close {
   position: absolute; top: -10px; right: -10px;
@@ -541,6 +540,14 @@ body.student-life section {
 body.student-life section.block:not([style]) h2,
 body.student-life section.block:not([style]) .eyebrow {
   color: #fff;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
+}
+
+/* Slightly transparent white cards */
+body.student-life .card,
+body.student-life .feature-card {
+  background: rgba(255, 255, 255, 0.95);
+}
 
 /* Slightly transparent "All year long" section */
 body.student-life section.events {
