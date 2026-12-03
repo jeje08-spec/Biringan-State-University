@@ -542,20 +542,12 @@ body.student-life section.block:not([style]) h2,
 body.student-life section.block:not([style]) .eyebrow {
   color: #fff;
 
-/* Mostly solid lavender "All year long" section */
+/* Slightly transparent "All year long" section */
 body.student-life section.events {
-  background: rgba(241, 232, 248, 0.9) !important;
+  background: rgba(241, 232, 248, 0.8) !important;
 }
 
-/* Nearly solid white cards */
-body.student-life .card,
-body.student-life .feature-card {
-  background: rgba(255, 255, 255, 0.95);
-}
-
-/* Readable text under the events card */
+/* Keep the text readable on the see-through section */
 body.student-life section.events p {
   color: #2b2b2b;
-}
-  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
 }
