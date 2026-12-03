@@ -558,3 +558,8 @@ body.student-life section.events {
 body.student-life section.events p {
   color: #2b2b2b !important;
 }
+
+body.student-life section.events .feature-cards,
+body.student-life section.events .feature-card {
+  display: none !important;
+}
