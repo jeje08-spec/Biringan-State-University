@@ -544,7 +544,7 @@ body.student-life section.block:not([style]) .eyebrow {
 
 /* Mostly solid lavender "All year long" section */
 body.student-life section.events {
-  background: rgba(241, 232, 248, 0.9);
+  background: rgba(241, 232, 248, 0.9) !important;
 }
 
 /* Nearly solid white cards */
