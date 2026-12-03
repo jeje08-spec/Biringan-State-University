@@ -547,7 +547,7 @@ body.student-life section.events {
   background: rgba(241, 232, 248, 0.8) !important;
 }
 
-/* Keep the text readable on the see-through section */
+/* Readable paragraph text on that section */
 body.student-life section.events p {
-  color: #2b2b2b;
+  color: #2b2b2b !important;
 }
