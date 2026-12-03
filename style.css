@@ -568,6 +568,6 @@ body.student-life section.events .feature-card {
 /* Dark heading text on the "All year long" section */
 body.student-life section.block.events h2,
 body.student-life section.block.events .eyebrow {
-  color: var(--purple-900);
-  text-shadow: none;
+  color: #fff;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
 }
