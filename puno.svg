@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax meet">
+  <defs>
+    <radialGradient id="aura" cx="50%" cy="45%" r="50%">
+      <stop offset="0" stop-color="#F2D27A" stop-opacity="0.35"/>
+      <stop offset="0.6" stop-color="#7A3FA8" stop-opacity="0.15"/>
+      <stop offset="1" stop-color="#2A0F40" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="trunk" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#2A0F40"/>
+      <stop offset="0.45" stop-color="#4B1B6F"/>
+      <stop offset="0.6" stop-color="#7A3FA8"/>
+      <stop offset="1" stop-color="#2A0F40"/>
+    </linearGradient>
+    <linearGradient id="canopy" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7A3FA8"/>
+      <stop offset="1" stop-color="#4B1B6F"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F2D27A"/>
+      <stop offset="1" stop-color="#D4A437"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Magical aura behind the tree -->
+  <ellipse cx="800" cy="420" rx="760" ry="500" fill="url(#aura)"/>
+
+  <!-- Canopy -->
+  <g fill="url(#canopy)">
+    <circle cx="800" cy="200" r="150"/>
+    <circle cx="600" cy="250" r="130"/>
+    <circle cx="1000" cy="250" r="130"/>
+    <circle cx="450" cy="330" r="115"/>
+    <circle cx="1150" cy="330" r="115"/>
+    <circle cx="700" cy="160" r="110"/>
+    <circle cx="900" cy="160" r="110"/>
+    <circle cx="800" cy="320" r="170"/>
+  </g>
+
+  <!-- Gold leaf glints -->
+  <g fill="#F2D27A" opacity="0.4">
+    <circle cx="640" cy="170" r="6"/>
+    <circle cx="820" cy="110" r="5"/>
+    <circle cx="960" cy="200" r="7"/>
+    <circle cx="500" cy="300" r="5"/>
+    <circle cx="1100" cy="290" r="6"/>
+    <circle cx="760" cy="290" r="5"/>
+    <circle cx="880" cy="360" r="6"/>
+    <circle cx="560" cy="380" r="4"/>
+    <circle cx="1040" cy="400" r="5"/>
+  </g>
+
+  <!-- Aerial roots hanging from the canopy -->
+  <g fill="none" stroke="#4B1B6F" stroke-width="6" stroke-linecap="round">
+    <path d="M610 360 Q600 520 630 680 T620 880"/>
+    <path d="M700 380 Q690 540 712 700 T705 890"/>
+    <path d="M780 420 Q772 560 790 720 T782 900"/>
+    <path d="M870 400 Q880 560 862 720 T872 895"/>
+    <path d="M950 370 Q962 530 940 690 T952 880"/>
+    <path d="M1040 340 Q1050 500 1030 660 T1042 860"/>
+    <path d="M520 330 Q510 480 530 640 T522 820"/>
+    <path d="M1100 320 Q1110 470 1090 630 T1102 800"/>
+  </g>
+  <g fill="none" stroke="#D4A437" stroke-width="2" stroke-linecap="round" opacity="0.6">
+    <path d="M610 360 Q600 520 630 680 T620 880"/>
+    <path d="M950 370 Q962 530 940 690 T952 880"/>
+    <path d="M1040 340 Q1050 500 1030 660 T1042 860"/>
+  </g>
+
+  <!-- Trunk -->
+  <path d="M715 900 C730 790 700 700 735 600 L755 420 L845 420 L865 600 C900 700 870 790 885 900 Z" fill="url(#trunk)"/>
+
+  <!-- Buttress roots -->
+  <path d="M715 900 Q640 870 580 900 Z" fill="#2A0F40"/>
+  <path d="M885 900 Q960 870 1020 900 Z" fill="#2A0F40"/>
+  <path d="M740 780 Q690 800 650 840 L660 850 Q700 820 748 808 Z" fill="#4B1B6F"/>
+  <path d="M860 780 Q910 800 950 840 L940 850 Q900 820 852 808 Z" fill="#4B1B6F"/>
+
+  <!-- Gold glow along the trunk edges -->
+  <path d="M755 420 L735 600 C700 700 730 790 715 900" fill="none" stroke="#D4A437" stroke-width="3" opacity="0.5"/>
+  <path d="M845 420 L865 600 C900 700 870 790 885 900" fill="none" stroke="#F2D27A" stroke-width="3" opacity="0.5"/>
+
+  <!-- Fantasy sparkles -->
+  <g fill="url(#gold)">
+    <path d="M480 180 l6 -18 l6 18 l18 6 l-18 6 l-6 18 l-6 -18 l-18 -6 z"/>
+    <path d="M1200 140 l5 -15 l5 15 l15 5 l-15 5 l-5 15 l-5 -15 l-15 -5 z"/>
+    <path d="M1260 480 l4 -12 l4 12 l12 4 l-12 4 l-4 12 l-4 -12 l-12 -4 z"/>
+    <path d="M360 500 l4 -12 l4 12 l12 4 l-12 4 l-4 12 l-4 -12 l-12 -4 z"/>
+    <path d="M920 60 l5 -15 l5 15 l15 5 l-15 5 l-5 15 l-5 -15 l-15 -5 z"/>
+  </g>
+</svg>
