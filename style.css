@@ -536,3 +536,10 @@ body.student-life main,
 body.student-life section {
   background: transparent;
 }
+
+/* White headings on the Student Life background sections */
+body.student-life section.block:not([style]) h2,
+body.student-life section.block:not([style]) .eyebrow {
+  color: #fff;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
+}
