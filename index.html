@@ -25,8 +25,8 @@
   body {
     margin: 0;
     font-family: "Georgia", "Times New Roman", serif;
-    color: var(--ink);
-    background: var(--paper);
+    color: var(--white);
+    background-color: #000;
     line-height: 1.6;
   }
   a { color: var(--purple-700); text-decoration: none; }
@@ -311,6 +311,24 @@
     .search input { width: 140px; }
   }
 
+  /* Puno tree background behind the content sections */
+  .puno-bg {
+    background-color: #000;
+    background-image:
+      linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)),
+      url('puno.png');
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-size: contain;
+  }
+
+  /* Dark-background text overrides */
+  .sec-head h2 { color: var(--white) !important; }
+  .sec-head p, .lead { color: #ebe1f7; }
+  .eyebrow { color: var(--gold-300); }
+  .sec-link { color: var(--gold-300); }
+  .all-news a { color: var(--gold-300); }
+
   /* Floating helper creature (HTML and CSS only) */
   @keyframes helper-pop {
     from { opacity: 0; transform: translateY(160px) scale(0.5); }
@@ -337,13 +355,11 @@
     position: relative;
     min-width: 240px; max-width: 300px;
     padding: 20px 34px 44px;
+    margin-bottom: -100px;
     color: var(--ink); font-size: 0.95rem;
     background: url('bubble.png') no-repeat center / 100% 100%;
     image-rendering: pixelated;
     animation: bubble-in 0.4s ease 1.4s both;
-  }
-    .helper-bubble {
-    margin-bottom: -100px;
   }
   .helper-close {
     position: absolute; top: -10px; right: -10px;
@@ -364,15 +380,6 @@
   @media (max-width: 600px) {
     .helper { right: 12px; bottom: 12px; }
     .helper-creature img { width: 350px; }
-  }
-  .puno-bg {
-    background-color: #000;
-    background-image:
-      linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)),
-      url('puno.png');
-    background-repeat: no-repeat;
-    background-position: center center;
-    background-size: contain;
   }
 </style>
 </head>
@@ -442,10 +449,11 @@
   </section>
 
   <div class="puno-bg">
+
   <!-- Quick links -->
   <section class="block">
     <div class="wrap">
-      <h2 style="text-align:center;color:var(--purple-700);">Quick Links</h2>
+      <h2 style="text-align:center;color:var(--gold-300);">Quick Links</h2>
       <div class="cards">
         <div class="card">
           <h3>Admissions</h3>
@@ -509,7 +517,7 @@
   </section>
 
   <!-- Programs -->
-  <section class="block" style="background: var(--purple-100);">
+  <section class="block" style="background: transparent;">
     <div class="wrap">
       <div class="sec-head" style="margin-bottom: 36px;">
         <div class="eyebrow">Academics</div>
@@ -527,6 +535,7 @@
   </section>
 
   </div>
+
   <!-- Student life -->
   <section class="block" id="student-life">
     <div class="wrap life-wrap">
