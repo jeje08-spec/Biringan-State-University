@@ -541,5 +541,16 @@ body.student-life section {
 body.student-life section.block:not([style]) h2,
 body.student-life section.block:not([style]) .eyebrow {
   color: #fff;
+
+/* Semi-transparent white cards on the Student Life page */
+body.student-life .card,
+body.student-life .feature-card {
+  background: rgba(255, 255, 255, 0.85);
+}
+
+/* Semi-transparent "All year long" section */
+body.student-life section.block[style] {
+  background: rgba(241, 232, 248, 0.5) !important;
+}
   text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
 }
