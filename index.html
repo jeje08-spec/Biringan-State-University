@@ -1,0 +1,812 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Biringan State University - The Mythical Engineering University">
+<meta name="theme-color" content="#4B1B6F">
+<title>Home - Biringan State University</title>
+<style>
+  :root {
+    --purple-900: #2A0F40;
+    --purple-700: #4B1B6F;
+    --purple-500: #7A3FA8;
+    --purple-100: #F1E8FA;
+    --gold-500: #D4A437;
+    --gold-300: #F2D27A;
+    --ink: #201530;
+    --paper: #FBF8FF;
+    --white: #FFFFFF;
+    --radius: 14px;
+    --shadow: 0 8px 24px rgba(42, 15, 64, 0.15);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: "Georgia", "Times New Roman", serif;
+    color: var(--white);
+    background-color: #000;
+    line-height: 1.6;
+  }
+  a { color: var(--purple-700); text-decoration: none; }
+  a:hover { color: var(--gold-500); }
+  img { max-width: 100%; display: block; }
+  .skip-link {
+    position: absolute; left: -999px; top: 0;
+    background: var(--gold-500); color: var(--purple-900);
+    padding: 8px 14px; z-index: 100;
+  }
+  .skip-link:focus { left: 10px; }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+
+  /* Utility bar */
+  .utility { background: var(--purple-900); color: var(--gold-300); font-size: 0.85rem; }
+  .utility .wrap {
+    display: flex; flex-wrap: wrap; gap: 12px;
+    justify-content: space-between; align-items: center;
+    padding-top: 6px; padding-bottom: 6px;
+  }
+  .utility a { color: var(--gold-300); }
+  .utility a:hover { color: var(--white); }
+  .utility nav { display: flex; gap: 16px; flex-wrap: wrap; }
+  .search { display: flex; gap: 6px; }
+  .search input {
+    padding: 4px 10px; border-radius: 999px; border: 1px solid var(--gold-500);
+    background: transparent; color: var(--white); font: inherit; width: 200px;
+  }
+  .search input::placeholder { color: #cbb8e0; }
+  .search button {
+    padding: 4px 12px; border-radius: 999px; border: none;
+    background: var(--gold-500); color: var(--purple-900); font: inherit; cursor: pointer;
+  }
+
+  /* Header */
+  header.site {
+    background: var(--purple-700);
+    border-bottom: 4px solid var(--gold-500);
+    position: sticky; top: 0; z-index: 50;
+  }
+  header.site .wrap {
+    display: flex; align-items: center; justify-content: space-between;
+    padding-top: 12px; padding-bottom: 12px;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; color: var(--white); }
+  .brand:hover { color: var(--gold-300); }
+  .seal {
+    width: 46px; height: 46px; border-radius: 50%;
+    background: radial-gradient(circle, var(--gold-300), var(--gold-500));
+    border: 2px solid var(--white);
+    display: grid; place-items: center; color: var(--purple-900);
+    font-weight: bold; font-size: 1.2rem;
+  }
+  .brand strong { display: block; font-size: 1.05rem; }
+  .brand small { color: var(--gold-300); font-style: italic; }
+  .menu-toggle {
+    display: none; background: none; border: 1px solid var(--gold-500);
+    color: var(--gold-300); border-radius: 8px; padding: 6px 12px;
+    font: inherit; cursor: pointer;
+  }
+  .main-nav { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+  .main-nav a { color: var(--white); padding: 8px 10px; border-radius: 8px; font-size: 0.95rem; }
+  .main-nav a:hover, .main-nav a.active { background: var(--purple-500); color: var(--gold-300); }
+  .main-nav .apply { background: var(--gold-500); color: var(--purple-900); font-weight: bold; }
+  .main-nav .apply:hover { background: var(--gold-300); color: var(--purple-900); }
+
+  /* Search results */
+  .search-results { display: none; background: var(--white); border-bottom: 1px solid var(--purple-100); }
+  .search-results.open { display: block; }
+  .search-results ul { list-style: none; margin: 0; padding: 14px 20px; max-width: 1100px; margin-inline: auto; }
+  .search-results li { padding: 4px 0; }
+
+  /* Hero v3: centered text over a background image */
+  .hero3 {
+    position: relative;
+    min-height: 620px;
+    display: flex; align-items: center; justify-content: center;
+    text-align: center;
+    color: var(--white);
+    padding: 100px 20px;
+    background-color: var(--purple-900);
+    background-image:
+      radial-gradient(circle at 50% 30%, rgba(212, 164, 55, 0.18), transparent 60%),
+      linear-gradient(rgba(42, 15, 64, 0.82), rgba(42, 15, 64, 0.9)),
+      url('hero.jpg');
+    background-size: cover;
+    background-position: center;
+  }
+  .hero3-inner { max-width: 760px; width: 100%; }
+  .hero2-kicker {
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    font-size: 0.8rem; letter-spacing: 2px; text-transform: uppercase; color: var(--gold-300); font-weight: bold;
+    margin-bottom: 18px;
+  }
+  .hero2-kicker span { display: inline-block; width: 26px; height: 2px; background: var(--gold-300); }
+  .hero2-title { margin: 0 0 22px; font-size: clamp(2rem, 4.5vw, 3.2rem); line-height: 1.15; }
+  .slant {
+    display: inline-block;
+    background: var(--gold-500);
+    color: var(--purple-900);
+    font-style: italic; font-weight: bold;
+    padding: 6px 18px;
+    margin: 6px 0;
+    transform: skewX(-12deg);
+    box-shadow: -6px 6px 0 var(--purple-900);
+  }
+  .hero2-lead { max-width: 480px; font-size: 1.05rem; color: #ebe1f7; margin: 0 auto 28px; }
+  .hero2-actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+  .btn {
+    display: inline-block; padding: 12px 26px; border-radius: 999px;
+    font-weight: bold; margin: 6px; border: 2px solid transparent; cursor: pointer;
+  }
+  .btn-gold { background: var(--gold-500); color: var(--purple-900); }
+  .btn-gold:hover { background: var(--gold-300); color: var(--purple-900); }
+  .btn-white { background: var(--white); color: var(--purple-700); }
+  .btn-white:hover { background: var(--gold-300); color: var(--purple-900); }
+  .btn-ghost { border-color: var(--white); color: var(--white); background: transparent; }
+  .btn-ghost:hover { background: var(--white); color: var(--purple-700); }
+  .btn-outline-purple { border-color: var(--purple-700); color: var(--purple-700); background: transparent; }
+  .btn-outline-purple:hover { background: var(--purple-700); color: var(--white); }
+  @media (max-width: 860px) {
+    .hero3 { min-height: 0; padding: 80px 20px; }
+  }
+
+  section.block { padding: 64px 0; }
+  .eyebrow {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 0.75rem; font-weight: bold; letter-spacing: 1.5px; text-transform: uppercase;
+    color: var(--purple-700); margin-bottom: 14px;
+  }
+  .eyebrow::before { content: ""; display: inline-block; width: 26px; height: 3px; background: var(--gold-500); }
+  section.block .sec-head h2 {
+    color: var(--ink);
+    font-size: clamp(1.9rem, 3.6vw, 2.6rem); line-height: 1.15; margin: 0 0 14px; max-width: 620px;
+  }
+  .sec-head p { max-width: 560px; color: #4a3d5c; margin: 0; }
+  .feature-cards {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 22px; margin: 36px 0 28px;
+  }
+  .feature-card {
+    background: var(--white); border: 1px solid #e6dcef; border-radius: 10px;
+    padding: 26px; position: relative; overflow: hidden;
+    transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+  }
+  .feature-card::before {
+    content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+    background: linear-gradient(90deg, var(--gold-500) 70%, var(--purple-900) 70%);
+  }
+  .feature-card h3 { margin: 0 0 10px; font-size: 1.15rem; color: var(--ink); }
+  .feature-card p { margin: 0; color: #5a4d6b; font-size: 0.95rem; }
+  .feature-card:hover {
+    background: #FFF6DA; border-color: var(--gold-500);
+    transform: translateY(-4px); box-shadow: 0 10px 24px rgba(212, 164, 55, 0.35);
+  }
+  .feature-card:hover h3 { color: var(--purple-900); }
+  .sec-link { font-weight: bold; color: var(--gold-500); }
+  .sec-link:hover { color: var(--purple-700); }
+
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 22px; }
+  .card {
+    background: var(--white); border-radius: var(--radius); padding: 26px;
+    box-shadow: var(--shadow); border-top: 4px solid var(--gold-500);
+  }
+  .card h3 { margin: 0 0 8px; color: var(--purple-700); }
+  .card p { margin: 0 0 14px; color: #4a3d5c; }
+  .card .more { font-weight: bold; color: var(--purple-500); }
+
+  .stats { background: var(--purple-700); color: var(--white); padding: 40px 0; }
+  .stats .grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 20px; text-align: center;
+  }
+  .stats .num { font-size: 2.2rem; font-weight: bold; color: var(--gold-300); }
+  .stats .label { color: #ebe1f7; font-size: 0.95rem; }
+
+  .college-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 22px;
+  }
+  .college-card {
+    background: var(--white); border-radius: 10px; padding: 22px;
+    border: 1px solid #e6dcef; border-top: 4px solid var(--purple-700);
+    box-shadow: 0 4px 14px rgba(42, 15, 64, 0.08);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-top-color 0.25s ease;
+  }
+  .college-card:hover {
+    transform: translateY(-4px);
+    border-top-color: var(--gold-500);
+    box-shadow: 0 10px 24px rgba(212, 164, 55, 0.35);
+  }
+  .college-card h3 { font-size: 1.05rem; margin: 0 0 8px; color: var(--ink); line-height: 1.35; }
+  .college-card .tagline { font-style: italic; font-size: 0.88rem; color: var(--purple-500); margin: 0 0 10px; }
+  .college-card p { margin: 0; color: #5a4d6b; font-size: 0.93rem; }
+  .college-grid + .sec-link { display: inline-block; margin-top: 36px; }
+
+  .life-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+  .life-visual { position: relative; }
+  .life-visual::before {
+    content: ""; position: absolute; top: 18px; left: 18px; right: -18px; bottom: -18px;
+    background: var(--gold-500); border-radius: 12px; z-index: 0;
+  }
+  .life-photo {
+    position: relative; z-index: 1; width: 100%; aspect-ratio: 4 / 3;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--purple-700), var(--purple-900));
+    color: var(--gold-300); font-style: italic;
+    display: grid; place-items: center;
+    box-shadow: var(--shadow);
+  }
+  .life-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+  @media (max-width: 860px) { .life-wrap { grid-template-columns: 1fr; } }
+
+  .event-cards {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 22px; margin: 36px 0 28px;
+  }
+  .event-card {
+    position: relative; overflow: hidden;
+    background: var(--white); border: 1px solid #e6dcef; border-radius: 10px;
+    padding: 28px 24px 24px;
+    transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+  }
+  .event-card::before {
+    content: ""; position: absolute; top: 0; left: 0; right: 0; height: 5px;
+    background: linear-gradient(90deg, var(--purple-700) 0 70%, var(--purple-900) 70% 100%);
+    transition: background 0.25s ease;
+  }
+  .event-card:hover {
+    background: #FFF6DA; border-color: var(--gold-500);
+    transform: translateY(-4px); box-shadow: 0 10px 24px rgba(212, 164, 55, 0.35);
+  }
+  .event-card:hover::before {
+    background: linear-gradient(90deg, var(--gold-500) 0 70%, var(--gold-300) 70% 100%);
+  }
+  .event-tag {
+    display: inline-block;
+    background: var(--purple-700); color: var(--white);
+    font-weight: bold; font-size: 0.8rem; letter-spacing: 0.04em;
+    padding: 6px 14px 6px 10px;
+    clip-path: polygon(0 0, 100% 0, 92% 100%, 0 100%);
+    transition: background 0.25s ease, color 0.25s ease;
+  }
+  .event-card:hover .event-tag { background: var(--gold-500); color: var(--purple-900); }
+  .event-card h3 { margin: 18px 0 10px; font-size: 1.15rem; line-height: 1.3; color: var(--ink); }
+  .event-card:hover h3 { color: var(--purple-900); }
+  .event-card p { margin: 0 0 22px; color: #5a4d6b; font-size: 0.95rem; }
+  .event-card .more { font-weight: bold; color: var(--purple-700); transition: color 0.25s ease; }
+  .event-card:hover .more { color: var(--gold-500); }
+
+  .all-news { text-align: center; margin-top: 24px; }
+  .all-news a { font-weight: bold; color: var(--purple-700); }
+
+  .cta { background: var(--purple-700); color: var(--white); text-align: center; padding: 60px 0; }
+  .cta h2 { color: var(--gold-300); margin: 0 0 8px; }
+
+  footer.site {
+    background: var(--purple-900); color: #d8cbe8; padding: 56px 0 20px;
+    border-top: 4px solid var(--gold-500);
+  }
+  footer.site .grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 30px;
+  }
+  footer.site h4 { color: var(--gold-300); margin: 0 0 12px; font-size: 1rem; }
+  footer.site ul { list-style: none; padding: 0; margin: 0; }
+  footer.site li { margin-bottom: 8px; }
+  footer.site a { color: #d8cbe8; }
+  footer.site a:hover { color: var(--gold-300); }
+  .footer-brand strong { color: var(--white); font-size: 1.1rem; }
+  .footer-brand em { color: var(--gold-300); }
+  .copyright {
+    text-align: center; margin-top: 40px; padding-top: 18px;
+    border-top: 1px solid rgba(242, 210, 122, 0.25); font-size: 0.9rem;
+  }
+  .placeholder { color: var(--gold-300); font-style: italic; opacity: 0.85; }
+
+  @media (max-width: 860px) {
+    .menu-toggle { display: inline-block; }
+    .main-nav {
+      display: none; width: 100%; flex-direction: column; align-items: stretch; padding-bottom: 10px;
+    }
+    .main-nav.open { display: flex; }
+    header.site .wrap { flex-wrap: wrap; }
+    .search input { width: 140px; }
+  }
+
+  /* Puno tree background behind the content sections */
+  .puno-bg {
+    background-color: #000;
+    background-image:
+      linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)),
+      url('puno.png');
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-size: contain;
+  }
+
+  /* Dark-background text overrides */
+  .sec-head h2 { color: var(--white) !important; }
+  .sec-head p, .lead { color: #ebe1f7; }
+  .eyebrow { color: var(--gold-300); }
+  .sec-link { color: var(--gold-300); }
+  .all-news a { color: var(--gold-300); }
+
+  /* Floating helper creature (HTML and CSS only) */
+  @keyframes helper-pop {
+    from { opacity: 0; transform: translateY(160px) scale(0.5); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  @keyframes bubble-in {
+    from { opacity: 0; transform: translateY(10px) scale(0.95); }
+    to   { opacity: 1; transform: none; }
+  }
+  @keyframes helper-bob {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-8px); }
+  }
+  .helper {
+    position: fixed; right: 20px; bottom: 20px; z-index: 200;
+    display: flex; flex-direction: column; align-items: flex-end; gap: 10px;
+    animation: helper-pop 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.3s both;
+  }
+  .helper-toggle {
+    position: absolute !important;
+    display: none !important;
+  }
+  .helper-bubble {
+    position: relative;
+    min-width: 240px; max-width: 300px;
+    padding: 20px 34px 44px;
+    margin-bottom: -100px;
+    color: var(--ink); font-size: 0.95rem;
+    background: url('bubble.png') no-repeat center / 100% 100%;
+    image-rendering: pixelated;
+    animation: bubble-in 0.4s ease 1.4s both;
+  }
+  .helper-close {
+    position: absolute; top: -10px; right: -10px;
+    width: 26px; height: 26px; border-radius: 50%;
+    background: var(--purple-700); color: var(--white);
+    cursor: pointer; font-size: 0.9rem; line-height: 26px; text-align: center;
+    display: block;
+  }
+  .helper-creature {
+    display: block; cursor: pointer;
+    animation: helper-bob 3s ease-in-out 1.1s infinite;
+  }
+  .helper-creature img {
+    display: block; width: 500px; height: auto;
+    image-rendering: pixelated;
+    filter: drop-shadow(0 6px 0 rgba(20, 8, 28, 0.35));
+  }
+  @media (max-width: 600px) {
+    .helper { right: 12px; bottom: 12px; }
+    .helper-creature img { width: 350px; }
+  }
+  /* Fireflies (HTML and CSS only) */
+  .puno-bg { position: relative; isolation: isolate; }
+  .ff-track { position: absolute; inset: 0; z-index: 0; }
+  .ff { position: sticky; top: 0; height: 100vh; max-height: 100%; overflow: hidden; }
+  .ff-zones { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(8, 1fr); grid-template-rows: repeat(6, 1fr); }
+  /* Let the mouse reach the hover grid through empty parts of each section */
+  .puno-bg > section { position: relative; z-index: 1; pointer-events: none; }
+  .puno-bg > section :is(a, button, .card, .feature-card, .college-card, .event-card, .life-visual) { pointer-events: auto; }
+  .fly { position: absolute; left: var(--x); top: var(--y); pointer-events: none;
+         transition: left var(--t) ease-in-out, top var(--t) ease-in-out; }
+  .fly::after { content: ""; display: block; width: var(--s); height: var(--s); margin: calc(var(--s) / -2); border-radius: 50%;
+    background: radial-gradient(circle, #ffffdc 0 8%, rgba(250,240,130,0.9) 14%, rgba(212,190,55,0.25) 35%, transparent 70%);
+    animation: ff-wander var(--w) ease-in-out var(--d) infinite alternate, ff-blink var(--b) ease-in-out var(--d) infinite alternate; }
+  @keyframes ff-wander { 0% { transform: translate(0, 0); } 33% { transform: translate(var(--ax), var(--ay)); }
+    66% { transform: translate(var(--bx), var(--by)); } 100% { transform: translate(var(--ex), var(--ey)); } }
+  @keyframes ff-blink { from { opacity: 0.25; } to { opacity: 1; } }
+  /* Attraction: hovering a grid cell moves the fireflies to that cell */
+  .ff:has(.ff-zones i:hover) .fly { left: calc(var(--cx) + var(--ox)); top: calc(var(--cy) + var(--oy)); }
+  .ff:has(.ff-zones i:nth-child(1):hover) { --cx: 6.25%; --cy: 8.33%; }
+  .ff:has(.ff-zones i:nth-child(2):hover) { --cx: 18.75%; --cy: 8.33%; }
+  .ff:has(.ff-zones i:nth-child(3):hover) { --cx: 31.25%; --cy: 8.33%; }
+  .ff:has(.ff-zones i:nth-child(4):hover) { --cx: 43.75%; --cy: 8.33%; }
+  .ff:has(.ff-zones i:nth-child(5):hover) { --cx: 56.25%; --cy: 8.33%; }
+  .ff:has(.ff-zones i:nth-child(6):hover) { --cx: 68.75%; --cy: 8.33%; }
+  .ff:has(.ff-zones i:nth-child(7):hover) { --cx: 81.25%; --cy: 8.33%; }
+  .ff:has(.ff-zones i:nth-child(8):hover) { --cx: 93.75%; --cy: 8.33%; }
+  .ff:has(.ff-zones i:nth-child(9):hover) { --cx: 6.25%; --cy: 25.00%; }
+  .ff:has(.ff-zones i:nth-child(10):hover) { --cx: 18.75%; --cy: 25.00%; }
+  .ff:has(.ff-zones i:nth-child(11):hover) { --cx: 31.25%; --cy: 25.00%; }
+  .ff:has(.ff-zones i:nth-child(12):hover) { --cx: 43.75%; --cy: 25.00%; }
+  .ff:has(.ff-zones i:nth-child(13):hover) { --cx: 56.25%; --cy: 25.00%; }
+  .ff:has(.ff-zones i:nth-child(14):hover) { --cx: 68.75%; --cy: 25.00%; }
+  .ff:has(.ff-zones i:nth-child(15):hover) { --cx: 81.25%; --cy: 25.00%; }
+  .ff:has(.ff-zones i:nth-child(16):hover) { --cx: 93.75%; --cy: 25.00%; }
+  .ff:has(.ff-zones i:nth-child(17):hover) { --cx: 6.25%; --cy: 41.67%; }
+  .ff:has(.ff-zones i:nth-child(18):hover) { --cx: 18.75%; --cy: 41.67%; }
+  .ff:has(.ff-zones i:nth-child(19):hover) { --cx: 31.25%; --cy: 41.67%; }
+  .ff:has(.ff-zones i:nth-child(20):hover) { --cx: 43.75%; --cy: 41.67%; }
+  .ff:has(.ff-zones i:nth-child(21):hover) { --cx: 56.25%; --cy: 41.67%; }
+  .ff:has(.ff-zones i:nth-child(22):hover) { --cx: 68.75%; --cy: 41.67%; }
+  .ff:has(.ff-zones i:nth-child(23):hover) { --cx: 81.25%; --cy: 41.67%; }
+  .ff:has(.ff-zones i:nth-child(24):hover) { --cx: 93.75%; --cy: 41.67%; }
+  .ff:has(.ff-zones i:nth-child(25):hover) { --cx: 6.25%; --cy: 58.33%; }
+  .ff:has(.ff-zones i:nth-child(26):hover) { --cx: 18.75%; --cy: 58.33%; }
+  .ff:has(.ff-zones i:nth-child(27):hover) { --cx: 31.25%; --cy: 58.33%; }
+  .ff:has(.ff-zones i:nth-child(28):hover) { --cx: 43.75%; --cy: 58.33%; }
+  .ff:has(.ff-zones i:nth-child(29):hover) { --cx: 56.25%; --cy: 58.33%; }
+  .ff:has(.ff-zones i:nth-child(30):hover) { --cx: 68.75%; --cy: 58.33%; }
+  .ff:has(.ff-zones i:nth-child(31):hover) { --cx: 81.25%; --cy: 58.33%; }
+  .ff:has(.ff-zones i:nth-child(32):hover) { --cx: 93.75%; --cy: 58.33%; }
+  .ff:has(.ff-zones i:nth-child(33):hover) { --cx: 6.25%; --cy: 75.00%; }
+  .ff:has(.ff-zones i:nth-child(34):hover) { --cx: 18.75%; --cy: 75.00%; }
+  .ff:has(.ff-zones i:nth-child(35):hover) { --cx: 31.25%; --cy: 75.00%; }
+  .ff:has(.ff-zones i:nth-child(36):hover) { --cx: 43.75%; --cy: 75.00%; }
+  .ff:has(.ff-zones i:nth-child(37):hover) { --cx: 56.25%; --cy: 75.00%; }
+  .ff:has(.ff-zones i:nth-child(38):hover) { --cx: 68.75%; --cy: 75.00%; }
+  .ff:has(.ff-zones i:nth-child(39):hover) { --cx: 81.25%; --cy: 75.00%; }
+  .ff:has(.ff-zones i:nth-child(40):hover) { --cx: 93.75%; --cy: 75.00%; }
+  .ff:has(.ff-zones i:nth-child(41):hover) { --cx: 6.25%; --cy: 91.67%; }
+  .ff:has(.ff-zones i:nth-child(42):hover) { --cx: 18.75%; --cy: 91.67%; }
+  .ff:has(.ff-zones i:nth-child(43):hover) { --cx: 31.25%; --cy: 91.67%; }
+  .ff:has(.ff-zones i:nth-child(44):hover) { --cx: 43.75%; --cy: 91.67%; }
+  .ff:has(.ff-zones i:nth-child(45):hover) { --cx: 56.25%; --cy: 91.67%; }
+  .ff:has(.ff-zones i:nth-child(46):hover) { --cx: 68.75%; --cy: 91.67%; }
+  .ff:has(.ff-zones i:nth-child(47):hover) { --cx: 81.25%; --cy: 91.67%; }
+  .ff:has(.ff-zones i:nth-child(48):hover) { --cx: 93.75%; --cy: 91.67%; }
+  @media (prefers-reduced-motion: reduce) { .fly { transition: none; } .fly::after { animation: none; } }
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- Utility bar -->
+<div class="utility">
+  <div class="wrap">
+    <nav aria-label="Utility">
+      <a href="#">Faculty &amp; staff</a>
+      <a href="#">University news</a>
+      <a href="#">Contact</a>
+    </nav>
+    <form class="search" role="search" id="siteSearch">
+      <input type="search" id="searchInput" aria-label="Search the university website" placeholder="Search the university website">
+      <button type="submit">Go</button>
+    </form>
+  </div>
+</div>
+<div class="search-results" id="searchResults" aria-live="polite">
+  <ul id="searchList"></ul>
+</div>
+
+<!-- Header -->
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <span class="seal" aria-hidden="true">B</span>
+      <span>
+        <strong>Biringan State University</strong>
+        <small>The Mythical Engineering University</small>
+      </span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mainNav">☰ Menu</button>
+    <nav class="main-nav" id="mainNav" aria-label="Main">
+      <a href="index.html" class="active">Home</a>
+      <a href="about.html">About</a>
+      <a href="admissions.html">Admissions</a>
+      <a href="academics.html">Academics</a>
+      <a href="faculty.html">Faculty</a>
+      <a href="student-life.html">Student Life</a>
+      <a href="news.html">News</a>
+      <a href="contact.html">Contact</a>
+      <a href="admissions.html" class="apply">Apply</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- Hero -->
+  <section class="hero3">
+    <div class="hero3-inner">
+      <div class="hero2-kicker"><span></span>The Mythical Engineering University</div>
+      <h1 class="hero2-title">
+        <span class="slant">Biringan State</span><br>
+        <span class="slant">University</span>
+      </h1>
+      <p class="hero2-lead">Where engineers are forged with the wisdom of the diwata, the courage of the bayani, and the sparks of the sarimanok.</p>
+      <div class="hero2-actions">
+        <a class="btn btn-white" href="admissions.html">Apply for Admission</a>
+        <a class="btn btn-ghost" href="academics.html">Explore programs</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="puno-bg">
+
+  <div class="ff-track" aria-hidden="true">
+    <div class="ff">
+      <div class="ff-zones"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <b class="fly" style="--x:33%;--y:17%;--ox:23px;--oy:-56px;--t:1.9s;--s:21px;--w:5.3s;--b:1.7s;--d:-0.3s;--ax:-8px;--ay:-52px;--bx:-49px;--by:-9px;--ex:39px;--ey:-45px"></b>
+      <b class="fly" style="--x:23%;--y:62%;--ox:67px;--oy:10px;--t:1.7s;--s:30px;--w:5.3s;--b:2.3s;--d:-2.6s;--ax:-43px;--ay:-46px;--bx:-23px;--by:38px;--ex:-38px;--ey:10px"></b>
+      <b class="fly" style="--x:63%;--y:38%;--ox:7px;--oy:-57px;--t:1.0s;--s:19px;--w:9.1s;--b:1.5s;--d:-2.8s;--ax:10px;--ay:-6px;--bx:-24px;--by:35px;--ex:24px;--ey:-31px"></b>
+      <b class="fly" style="--x:57%;--y:52%;--ox:56px;--oy:30px;--t:1.4s;--s:30px;--w:5.7s;--b:1.5s;--d:-6.8s;--ax:-42px;--ay:-1px;--bx:-55px;--by:20px;--ex:32px;--ey:9px"></b>
+      <b class="fly" style="--x:86%;--y:32%;--ox:29px;--oy:12px;--t:2.0s;--s:22px;--w:10.0s;--b:2.4s;--d:-4.3s;--ax:20px;--ay:-53px;--bx:24px;--by:18px;--ex:59px;--ey:39px"></b>
+      <b class="fly" style="--x:29%;--y:39%;--ox:25px;--oy:-62px;--t:1.8s;--s:18px;--w:5.7s;--b:0.9s;--d:-6.9s;--ax:-44px;--ay:-30px;--bx:-13px;--by:45px;--ex:-50px;--ey:-6px"></b>
+      <b class="fly" style="--x:55%;--y:86%;--ox:48px;--oy:47px;--t:1.4s;--s:22px;--w:7.2s;--b:2.3s;--d:-8.6s;--ax:-42px;--ay:-39px;--bx:-32px;--by:-32px;--ex:-2px;--ey:11px"></b>
+      <b class="fly" style="--x:27%;--y:3%;--ox:-12px;--oy:-17px;--t:2.0s;--s:29px;--w:9.1s;--b:1.7s;--d:-5.6s;--ax:21px;--ay:-54px;--bx:48px;--by:34px;--ex:45px;--ey:36px"></b>
+      <b class="fly" style="--x:40%;--y:41%;--ox:-59px;--oy:17px;--t:1.0s;--s:17px;--w:6.3s;--b:1.1s;--d:-3.1s;--ax:-54px;--ay:-60px;--bx:-42px;--by:-48px;--ex:-16px;--ey:-57px"></b>
+      <b class="fly" style="--x:86%;--y:61%;--ox:-53px;--oy:-32px;--t:1.6s;--s:21px;--w:5.7s;--b:2.2s;--d:-8.9s;--ax:-4px;--ay:-2px;--bx:-50px;--by:-48px;--ex:-19px;--ey:-28px"></b>
+      <b class="fly" style="--x:82%;--y:18%;--ox:-72px;--oy:59px;--t:1.9s;--s:18px;--w:8.3s;--b:0.8s;--d:-4.8s;--ax:57px;--ay:44px;--bx:24px;--by:-29px;--ex:-16px;--ey:-40px"></b>
+      <b class="fly" style="--x:76%;--y:53%;--ox:42px;--oy:-22px;--t:1.3s;--s:27px;--w:10.9s;--b:2.2s;--d:-7.3s;--ax:38px;--ay:29px;--bx:-33px;--by:2px;--ex:-17px;--ey:-57px"></b>
+      <b class="fly" style="--x:5%;--y:29%;--ox:-36px;--oy:25px;--t:2.7s;--s:22px;--w:10.6s;--b:2.5s;--d:-8.6s;--ax:-16px;--ay:-34px;--bx:-33px;--by:-36px;--ex:-35px;--ey:15px"></b>
+      <b class="fly" style="--x:88%;--y:82%;--ox:-3px;--oy:20px;--t:2.4s;--s:17px;--w:9.0s;--b:2.3s;--d:-7.0s;--ax:30px;--ay:-3px;--bx:-39px;--by:35px;--ex:-20px;--ey:36px"></b>
+      <b class="fly" style="--x:95%;--y:40%;--ox:-15px;--oy:58px;--t:2.3s;--s:18px;--w:5.8s;--b:1.1s;--d:-8.1s;--ax:37px;--ay:-42px;--bx:39px;--by:58px;--ex:19px;--ey:-18px"></b>
+      <b class="fly" style="--x:55%;--y:15%;--ox:-73px;--oy:61px;--t:2.1s;--s:23px;--w:10.6s;--b:1.5s;--d:-7.8s;--ax:39px;--ay:-35px;--bx:-30px;--by:-25px;--ex:-31px;--ey:10px"></b>
+      <b class="fly" style="--x:27%;--y:42%;--ox:-55px;--oy:53px;--t:1.6s;--s:22px;--w:8.5s;--b:2.3s;--d:-3.8s;--ax:50px;--ay:0px;--bx:4px;--by:3px;--ex:-58px;--ey:-7px"></b>
+      <b class="fly" style="--x:20%;--y:3%;--ox:45px;--oy:-43px;--t:1.8s;--s:26px;--w:8.3s;--b:1.4s;--d:-4.7s;--ax:7px;--ay:34px;--bx:-47px;--by:7px;--ex:-30px;--ey:-27px"></b>
+      <b class="fly" style="--x:76%;--y:51%;--ox:9px;--oy:34px;--t:2.6s;--s:22px;--w:8.7s;--b:1.7s;--d:-4.6s;--ax:23px;--ay:-6px;--bx:4px;--by:-3px;--ex:53px;--ey:24px"></b>
+      <b class="fly" style="--x:86%;--y:92%;--ox:-36px;--oy:8px;--t:2.7s;--s:28px;--w:5.8s;--b:1.0s;--d:-4.0s;--ax:-51px;--ay:-31px;--bx:-51px;--by:20px;--ex:34px;--ey:48px"></b>
+      <b class="fly" style="--x:17%;--y:70%;--ox:24px;--oy:-46px;--t:2.6s;--s:30px;--w:6.3s;--b:2.4s;--d:-3.6s;--ax:-2px;--ay:59px;--bx:40px;--by:-41px;--ex:-8px;--ey:2px"></b>
+      <b class="fly" style="--x:35%;--y:21%;--ox:-27px;--oy:29px;--t:0.9s;--s:24px;--w:7.6s;--b:0.8s;--d:-3.0s;--ax:15px;--ay:1px;--bx:-52px;--by:58px;--ex:35px;--ey:57px"></b>
+      <b class="fly" style="--x:12%;--y:28%;--ox:-69px;--oy:36px;--t:1.4s;--s:18px;--w:7.5s;--b:2.3s;--d:-7.4s;--ax:-29px;--ay:-42px;--bx:50px;--by:8px;--ex:24px;--ey:-49px"></b>
+      <b class="fly" style="--x:8%;--y:68%;--ox:-11px;--oy:-56px;--t:2.7s;--s:25px;--w:9.8s;--b:0.9s;--d:-7.7s;--ax:-52px;--ay:44px;--bx:-6px;--by:-19px;--ex:6px;--ey:51px"></b>
+      <b class="fly" style="--x:28%;--y:15%;--ox:4px;--oy:-34px;--t:1.1s;--s:18px;--w:5.3s;--b:1.1s;--d:-2.8s;--ax:-23px;--ay:31px;--bx:-25px;--by:0px;--ex:-39px;--ey:-18px"></b>
+      <b class="fly" style="--x:4%;--y:27%;--ox:-73px;--oy:30px;--t:1.9s;--s:19px;--w:7.8s;--b:2.4s;--d:-1.0s;--ax:38px;--ay:-8px;--bx:-1px;--by:40px;--ex:-13px;--ey:1px"></b>
+      <b class="fly" style="--x:68%;--y:95%;--ox:-24px;--oy:43px;--t:2.2s;--s:25px;--w:7.4s;--b:1.4s;--d:-0.5s;--ax:-44px;--ay:-52px;--bx:29px;--by:-29px;--ex:-40px;--ey:-50px"></b>
+      <b class="fly" style="--x:83%;--y:85%;--ox:26px;--oy:-28px;--t:1.4s;--s:20px;--w:7.8s;--b:1.1s;--d:-4.0s;--ax:-28px;--ay:55px;--bx:57px;--by:6px;--ex:-31px;--ey:56px"></b>
+      <b class="fly" style="--x:32%;--y:37%;--ox:-75px;--oy:-15px;--t:1.8s;--s:23px;--w:6.2s;--b:1.7s;--d:-0.0s;--ax:-28px;--ay:-49px;--bx:-12px;--by:-55px;--ex:-57px;--ey:-23px"></b>
+      <b class="fly" style="--x:24%;--y:58%;--ox:4px;--oy:33px;--t:2.1s;--s:26px;--w:10.3s;--b:1.5s;--d:-2.9s;--ax:58px;--ay:-42px;--bx:27px;--by:17px;--ex:-55px;--ey:40px"></b>
+      <b class="fly" style="--x:88%;--y:62%;--ox:35px;--oy:41px;--t:1.2s;--s:23px;--w:8.0s;--b:2.2s;--d:-7.2s;--ax:39px;--ay:10px;--bx:47px;--by:22px;--ex:23px;--ey:-32px"></b>
+      <b class="fly" style="--x:5%;--y:16%;--ox:-21px;--oy:-51px;--t:2.5s;--s:24px;--w:8.8s;--b:1.9s;--d:-6.1s;--ax:-1px;--ay:-60px;--bx:36px;--by:30px;--ex:0px;--ey:4px"></b>
+      <b class="fly" style="--x:65%;--y:9%;--ox:36px;--oy:-32px;--t:1.0s;--s:20px;--w:9.4s;--b:1.1s;--d:-6.7s;--ax:57px;--ay:-1px;--bx:-14px;--by:-3px;--ex:22px;--ey:32px"></b>
+      <b class="fly" style="--x:61%;--y:63%;--ox:-63px;--oy:-46px;--t:1.4s;--s:26px;--w:6.8s;--b:1.8s;--d:-0.1s;--ax:-53px;--ay:-28px;--bx:21px;--by:23px;--ex:21px;--ey:-25px"></b>
+      <b class="fly" style="--x:52%;--y:47%;--ox:-5px;--oy:-50px;--t:2.6s;--s:19px;--w:10.9s;--b:2.4s;--d:-0.2s;--ax:-5px;--ay:38px;--bx:56px;--by:-6px;--ex:-28px;--ey:-35px"></b>
+      <b class="fly" style="--x:93%;--y:23%;--ox:12px;--oy:-47px;--t:1.9s;--s:29px;--w:5.8s;--b:2.2s;--d:-4.6s;--ax:46px;--ay:24px;--bx:-32px;--by:48px;--ex:-2px;--ey:-57px"></b>
+      <b class="fly" style="--x:2%;--y:49%;--ox:-7px;--oy:-26px;--t:1.2s;--s:21px;--w:6.9s;--b:2.2s;--d:-0.0s;--ax:30px;--ay:41px;--bx:-46px;--by:51px;--ex:26px;--ey:48px"></b>
+      <b class="fly" style="--x:30%;--y:38%;--ox:-16px;--oy:65px;--t:2.0s;--s:21px;--w:7.6s;--b:1.3s;--d:-0.4s;--ax:-48px;--ay:40px;--bx:-26px;--by:52px;--ex:-30px;--ey:-28px"></b>
+      <b class="fly" style="--x:51%;--y:21%;--ox:-19px;--oy:59px;--t:2.6s;--s:27px;--w:8.8s;--b:2.4s;--d:-8.5s;--ax:6px;--ay:26px;--bx:-54px;--by:28px;--ex:-6px;--ey:30px"></b>
+      <b class="fly" style="--x:64%;--y:30%;--ox:-68px;--oy:55px;--t:1.1s;--s:23px;--w:7.1s;--b:1.3s;--d:-6.7s;--ax:57px;--ay:-29px;--bx:19px;--by:-24px;--ex:7px;--ey:-13px"></b>
+      <b class="fly" style="--x:18%;--y:18%;--ox:-44px;--oy:53px;--t:1.8s;--s:19px;--w:10.4s;--b:2.5s;--d:-4.0s;--ax:-43px;--ay:-37px;--bx:-49px;--by:-19px;--ex:-49px;--ey:-31px"></b>
+      <b class="fly" style="--x:27%;--y:57%;--ox:58px;--oy:32px;--t:1.7s;--s:22px;--w:8.1s;--b:1.4s;--d:-3.0s;--ax:-53px;--ay:-27px;--bx:56px;--by:-45px;--ex:0px;--ey:16px"></b>
+      <b class="fly" style="--x:85%;--y:23%;--ox:-34px;--oy:-33px;--t:1.7s;--s:22px;--w:10.7s;--b:2.2s;--d:-7.9s;--ax:-57px;--ay:-56px;--bx:25px;--by:47px;--ex:-3px;--ey:10px"></b>
+      <b class="fly" style="--x:2%;--y:40%;--ox:64px;--oy:42px;--t:2.5s;--s:30px;--w:6.5s;--b:1.0s;--d:-1.4s;--ax:3px;--ay:22px;--bx:53px;--by:27px;--ex:18px;--ey:32px"></b>
+      <b class="fly" style="--x:46%;--y:55%;--ox:-69px;--oy:37px;--t:1.3s;--s:29px;--w:8.9s;--b:1.3s;--d:-1.2s;--ax:-30px;--ay:16px;--bx:24px;--by:-47px;--ex:-52px;--ey:3px"></b>
+    </div>
+  </div>
+
+  <!-- Quick links -->
+  <section class="block">
+    <div class="wrap">
+      <h2 style="text-align:center;color:var(--gold-300);">Quick Links</h2>
+      <div class="cards">
+        <div class="card">
+          <h3>Admissions</h3>
+          <p>Requirements, fees, and deadlines.</p>
+          <a class="more" href="admissions.html">Go →</a>
+        </div>
+        <div class="card">
+          <h3>Academics</h3>
+          <p>Our five engineering programs.</p>
+          <a class="more" href="academics.html">Go →</a>
+        </div>
+        <div class="card">
+          <h3>Student Life</h3>
+          <p>Clubs, events, and the photo gallery.</p>
+          <a class="more" href="student-life.html">Go →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <section class="stats" aria-label="At a glance">
+    <div class="wrap grid">
+      <div><div class="num placeholder">[Add]</div><div class="label">Year established</div></div>
+      <div><div class="num placeholder">[Add]</div><div class="label">Campuses</div></div>
+      <div><div class="num placeholder">[Add]</div><div class="label">Students</div></div>
+      <div><div class="num placeholder">[Add]</div><div class="label">Faculty &amp; staff</div></div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section class="block" id="about">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">About Biringan</div>
+        <h2>About the School</h2>
+      </div>
+      <div class="feature-cards">
+        <div class="feature-card"><h3>The Legend</h3><p>Legend says that whoever walks the road to Biringan becomes invisible to those who doubt them.</p></div>
+        <div class="feature-card"><h3>The Lesson</h3><p>Our founders took that as a lesson: an engineer must see what others cannot.</p></div>
+        <div class="feature-card"><h3>The Craft</h3><p>Our students learn to build bridges that survive the flood and power grids that outlast the storm.</p></div>
+      </div>
+      <a class="sec-link" href="about.html">Read more about us →</a>
+    </div>
+  </section>
+
+  <!-- Why us -->
+  <section class="block">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">Why Biringan</div>
+        <h2>The Mythical Engineering University</h2>
+        <p>Where engineers are forged with the wisdom of the diwata, the courage of the bayani, and the sparks of the sarimanok.</p>
+      </div>
+      <div class="feature-cards">
+        <div class="feature-card"><h3>Diwata</h3><p>Engineers forged with the wisdom of the diwata.</p></div>
+        <div class="feature-card"><h3>Bayani</h3><p>Engineers forged with the courage of the bayani.</p></div>
+        <div class="feature-card"><h3>Sarimanok</h3><p>Engineers forged with the sparks of the sarimanok.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Programs -->
+  <section class="block" style="background: transparent;">
+    <div class="wrap">
+      <div class="sec-head" style="margin-bottom: 36px;">
+        <div class="eyebrow">Academics</div>
+        <h2>Find Your Path</h2>
+      </div>
+      <div class="college-grid">
+        <div class="college-card"><h3>🏫 BS Witchcraft (Mangkukulam Track)</h3><p class="tagline">Inspired by the Bahay Kubo and the builders of old.</p><p>Roads, bridges, and buildings that withstand earthquakes and floods.</p></div>
+        <div class="college-card"><h3>⚡ BA Pag-aanting</h3><p class="tagline">Harnessing the power of Kidlat, the lightning spirit.</p><p>Power systems, electronics, and renewable energy for every barangay.</p></div>
+        <div class="college-card"><h3>⚙️ Bachelor in Kapre Forestry and Smoke Management</h3><p class="tagline">Crafted with the strength of the Bulul guardians.</p><p>Machines and systems that power farms, factories, and ships.</p></div>
+        <div class="college-card"><h3>💻 BS Engkanto Diplomacy</h3><p class="tagline">Guided by the Diwata of the Digital Stream.</p><p>Smart devices and intelligent systems for everyday life.</p></div>
+        <div class="college-card"><h3>🌿 BS Tikbalang Navigation and Disorientation Studies</h3><p class="tagline">Protected by the Anito of the Forest and the Sea.</p><p>Protecting water, air, and land from the Bakunawa's hunger.</p></div>
+      </div>
+      <a class="sec-link" href="academics.html">Explore programs →</a>
+    </div>
+  </section>
+
+  </div>
+
+  <!-- Student life -->
+  <section class="block" id="student-life">
+    <div class="wrap life-wrap">
+      <div class="life-visual">
+        <div class="life-photo">Add student photo</div>
+      </div>
+      <div class="sec-head">
+        <div class="eyebrow">Student Life</div>
+        <h2>Come and meet the creatures.</h2>
+        <p>Discover Biringan by walking its halls, visiting its laboratories, and talking with students and faculty. Our doors are open to new students, transferees, and parents.</p>
+        <div class="life-actions">
+          <a class="btn btn-gold" href="student-life.html">See student life</a>
+          <a class="btn btn-outline-purple" href="admissions.html">Apply for Admission</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- News & events -->
+  <section class="block" id="news">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">News &amp; Events</div>
+        <h2>What's happening on campus.</h2>
+      </div>
+      <div class="event-cards">
+        <article class="event-card">
+          <span class="event-tag">DEC 09</span>
+          <h3>Bulan Night: stargazing with the moon goddess</h3>
+          <p>Join us for a night of stargazing inspired by Bulan's tale. Bring a blanket and your curiosity.</p>
+          <a class="more" href="news.html">Read more→</a>
+        </article>
+        <article class="event-card">
+          <span class="event-tag">DEC 16</span>
+          <h3>Call for entries: Alamat writing contest</h3>
+          <p>Student writers are invited to retell a Filipino legend, like the origin of the sampaguita or the pineapple, in their own voice.</p>
+          <a class="more" href="news.html">Read more→</a>
+        </article>
+        <article class="event-card">
+          <span class="event-tag">DEC 19</span>
+          <h3>Bayani Fest: a celebration of campus heroes</h3>
+          <p>Honor the student leaders, volunteers, and athletes who carry our school's spirit. Music, food, and awards included.</p>
+          <a class="more" href="news.html">Read more→</a>
+        </article>
+      </div>
+      <div class="all-news"><a href="news.html">All news &amp; events→</a></div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta">
+    <div class="wrap">
+      <h2>Apply for Admission</h2>
+      <a class="btn btn-gold" href="admissions.html">Apply for Admission</a>
+    </div>
+  </section>
+
+</main>
+
+<!-- Footer -->
+<footer class="site">
+  <div class="wrap">
+    <div class="grid">
+      <div class="footer-brand">
+        <strong>Biringan State University</strong><br>
+        <em>The Mythical Engineering University</em>
+        <p style="margin-top:12px">Where engineers are forged with the wisdom of the diwata, the courage of the bayani, and the sparks of the sarimanok.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="admissions.html">Admissions</a></li>
+          <li><a href="academics.html">Academics</a></li>
+          <li><a href="faculty.html">Faculty</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Campus</h4>
+        <ul>
+          <li><a href="student-life.html">Student Life</a></li>
+          <li><a href="news.html">News</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Visit us</h4>
+        <ul>
+          <li><span class="placeholder">Add address</span></li>
+          <li><span class="placeholder">Add phone</span></li>
+          <li><span class="placeholder">Add email</span></li>
+          <li><span class="placeholder">Add office hours</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyright">© 2026 Biringan State University. Built with the spirit of bayanihan.</div>
+  </div>
+</footer>
+
+<!-- Floating helper creature (HTML and CSS only) -->
+<div class="helper" id="helper">
+  <input type="checkbox" id="helper-toggle" class="helper-toggle" checked>
+  <div class="helper-bubble">
+    <label for="helper-toggle" class="helper-close" aria-label="Close message">×</label>
+    Anong Kailangan Mo?
+  </div>
+  <label for="helper-toggle" class="helper-creature" aria-label="Show or hide helper message">
+    <img src="manananggal.png" alt="Manananggal helper">
+  </label>
+</div>
+
+<script>
+  // Mobile menu
+  const toggle = document.getElementById('menuToggle');
+  const nav = document.getElementById('mainNav');
+  toggle.addEventListener('click', () => {
+    const open = nav.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open);
+  });
+
+  // Site search: matches page links and section titles on this page
+  const items = [
+    { t: 'Home', u: 'index.html' },
+    { t: 'About', u: 'about.html' },
+    { t: 'Admissions: requirements, fees, and deadlines', u: 'admissions.html' },
+    { t: 'Academics: our five engineering programs', u: 'academics.html' },
+    { t: 'Faculty', u: 'faculty.html' },
+    { t: 'Student Life: clubs, events, and the photo gallery', u: 'student-life.html' },
+    { t: 'News: Bulan Night, Alamat writing contest, and Bayani Fest', u: 'news.html' },
+    { t: 'Contact', u: 'contact.html' }
+  ];
+  const form = document.getElementById('siteSearch');
+  const input = document.getElementById('searchInput');
+  const box = document.getElementById('searchResults');
+  const list = document.getElementById('searchList');
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const q = input.value.trim().toLowerCase();
+    list.innerHTML = '';
+    if (!q) { box.classList.remove('open'); return; }
+    const hits = items.filter(i => i.t.toLowerCase().includes(q));
+    if (hits.length === 0) {
+      list.innerHTML = '<li>No results for "' + q.replace(/</g, '&lt;') + '".</li>';
+    } else {
+      hits.forEach(h => {
+        const li = document.createElement('li');
+        const a = document.createElement('a');
+        a.href = h.u; a.textContent = h.t;
+        li.appendChild(a); list.appendChild(li);
+      });
+    }
+    box.classList.add('open');
+  });
+</script>
+</body>
+</html>
