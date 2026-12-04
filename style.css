@@ -878,3 +878,9 @@ body.about-page section img {
 body.about-page section img:hover {
   transform: scale(1.02);
 }
+
+/* White headings in the About page sections */
+body.about-page section.block .sec-head h2 {
+  color: #fff;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
+}
