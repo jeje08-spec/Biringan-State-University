@@ -740,7 +740,7 @@ body.student-life .page-hero {
   background: #2A0F40;
 }
 
-/* Photo panel with purple and gold diagonal stripes */
+/* Photo panel with purple and gold diagonal stripes and a gold tint */
 body.student-life .page-hero-art {
   background:
     linear-gradient(
@@ -751,6 +751,6 @@ body.student-life .page-hero-art {
       #D4A437 25% 27%,
       transparent 27% 100%
     ),
-    linear-gradient(rgba(75, 27, 111, 0.35), rgba(75, 27, 111, 0.35)),
+    linear-gradient(rgba(212, 164, 55, 0.35), rgba(212, 164, 55, 0.35)),
     url("student-life2.jpg") center / cover no-repeat;
 }
