@@ -526,7 +526,7 @@
 
 /* Full-page picture background, Student Life page only */
 body.student-life {
-  background: url("student-life.jpg") center/cover no-repeat fixed;
+  background: url("student-life.jpg") center 80%/cover no-repeat fixed;
   min-height: 100vh;
 }
 
@@ -772,7 +772,7 @@ body.about-page .page-hero-art {
       transparent 27% 100%
     ),
     linear-gradient(rgba(212, 164, 55, 0.35), rgba(212, 164, 55, 0.35)),
-    url("city.png") center / cover no-repeat;
+    url("city.png") center 100% / cover no-repeat;
   background-color: var(--gold-500);
 }
 
@@ -1028,7 +1028,7 @@ body.admissions-page .page-hero-art {
       transparent 27% 100%
     ),
     linear-gradient(rgba(212, 164, 55, 0.35), rgba(212, 164, 55, 0.35)),
-    url("exam.jpg") center / cover no-repeat;
+    url("exam.jpg") center 80% / cover no-repeat;
   background-color: var(--gold-500);
 }
 
