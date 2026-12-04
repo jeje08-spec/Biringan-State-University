@@ -1170,3 +1170,39 @@ body.contact-page .page-hero-art {
     url("registrar.jpg") center / cover no-repeat;
   background-color: var(--gold-500);
 }
+
+/* Picture as the full Contact page background */
+body.contact-page {
+  background: url("registraroffice.jpg") center/cover no-repeat fixed;
+  min-height: 100vh;
+}
+
+/* Let the picture show through the sections */
+body.contact-page section {
+  background: transparent !important;
+}
+
+/* White headings and text over the picture */
+body.contact-page section h2,
+body.contact-page section .eyebrow,
+body.contact-page section .sec-head p {
+  color: #fff;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
+}
+
+/* Form labels sit directly on the picture, so make them white */
+body.contact-page .field label {
+  color: #fff;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
+}
+
+/* Keep the info panel text dark on its white background */
+body.contact-page .panel h3 {
+  color: var(--purple-700);
+  text-shadow: none;
+}
+body.contact-page .panel .contact-line,
+body.contact-page .panel .note {
+  color: #4a3d5c;
+  text-shadow: none;
+}
