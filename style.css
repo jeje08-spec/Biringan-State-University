@@ -1010,3 +1010,24 @@ body.admissions-page .start-box {
 body.admissions-page .start-box .btn {
   margin: 20px 0 0;
 }
+
+/* Purple header background (Admissions page) */
+body.admissions-page .page-hero {
+  background: #2A0F40;
+}
+
+/* Photo panel with purple and gold diagonal stripes and a gold tint (Admissions page) */
+body.admissions-page .page-hero-art {
+  background:
+    linear-gradient(
+      105deg,
+      #2A0F40 0 20%,
+      #ffffff 20% 21.5%,
+      #4B1B6F 21.5% 25%,
+      #D4A437 25% 27%,
+      transparent 27% 100%
+    ),
+    linear-gradient(rgba(212, 164, 55, 0.35), rgba(212, 164, 55, 0.35)),
+    url("exam.jpg") center / cover no-repeat;
+  background-color: var(--gold-500);
+}
