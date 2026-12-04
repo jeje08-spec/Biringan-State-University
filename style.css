@@ -1114,3 +1114,9 @@ body.news-page section.block .sec-head h2 {
   color: var(--gold-300);
   text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
 }
+
+/* White "News and Announcements" label (News page) */
+body.news-page section.block .eyebrow {
+  color: #fff;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
+}
