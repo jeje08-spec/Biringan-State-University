@@ -778,7 +778,7 @@ body.about-page .page-hero-art {
 
 /* Picture as the full About page background */
 body.about-page {
-  background: url("images/about-bg.jpg") center/cover no-repeat fixed;
+  background: url("bsu.jpg") center/cover no-repeat fixed;
   min-height: 100vh;
 }
 
