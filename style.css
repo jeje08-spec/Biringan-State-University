@@ -775,3 +775,33 @@ body.about-page .page-hero-art {
     url("city.png") center / cover no-repeat;
   background-color: var(--gold-500);
 }
+
+/* Picture as the full About page background */
+body.about-page {
+  background: url("images/about-bg.jpg") center/cover no-repeat fixed;
+  min-height: 100vh;
+}
+
+/* Let the picture show through the sections */
+body.about-page section,
+body.about-page section[style] {
+  background: transparent !important;
+}
+
+/* White headings and text over the picture */
+body.about-page section h2,
+body.about-page section .eyebrow,
+body.about-page section > .wrap > p {
+  color: #fff;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
+}
+
+/* Keep the text in the white cards dark and readable */
+body.about-page .feature-card h3 {
+  color: var(--ink);
+  text-shadow: none;
+}
+body.about-page .feature-card p {
+  color: #5a4d6b;
+  text-shadow: none;
+}
