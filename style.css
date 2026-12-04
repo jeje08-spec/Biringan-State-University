@@ -997,3 +997,16 @@ body.admissions-page .scholarship-box p {
   line-height: 1.7;
   text-shadow: none;
 }
+
+/* Purple and gold box around the Start section (Admissions page) */
+body.admissions-page .start-box {
+  background: linear-gradient(90deg, var(--purple-900), var(--purple-700));
+  border: 1px solid var(--gold-500);
+  border-top: 4px solid var(--gold-500);
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(42, 15, 64, 0.5);
+  padding: 28px 32px;
+}
+body.admissions-page .start-box .btn {
+  margin: 20px 0 0;
+}
