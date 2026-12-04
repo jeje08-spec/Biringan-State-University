@@ -805,3 +805,76 @@ body.about-page .feature-card p {
   color: #5a4d6b;
   text-shadow: none;
 }
+
+/* About page: readable headings and text over the background picture */
+body.about-page section h2 {
+  color: #fff;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
+}
+body.about-page section .eyebrow {
+  color: var(--gold-300);
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
+}
+body.about-page section > .wrap > p {
+  color: #fff;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
+}
+
+/* About page: Mission and Vision cards, same design as Find your people */
+body.about-page .feature-card {
+  background: linear-gradient(90deg, var(--purple-900), var(--purple-700));
+  border: 1px solid var(--gold-500);
+  border-radius: 10px;
+  box-shadow: none;
+  padding: 0;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+body.about-page .feature-card:hover {
+  background: linear-gradient(90deg, var(--purple-900), var(--purple-700));
+  transform: translateY(-4px);
+  box-shadow: 0 10px 24px rgba(212, 164, 55, 0.35);
+}
+body.about-page .feature-card::before {
+  height: 3px;
+  background: var(--gold-500);
+}
+body.about-page .feature-card h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  padding: 18px 20px 6px;
+  font-size: 0.95rem;
+  color: var(--gold-300);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  text-shadow: none;
+}
+body.about-page .feature-card h3::before {
+  content: "";
+  width: 22px;
+  height: 3px;
+  background: var(--gold-500);
+  flex-shrink: 0;
+}
+body.about-page .feature-card p {
+  margin: 0;
+  padding: 0 20px 20px;
+  color: #ebe1f7;
+  font-size: 0.9rem;
+  text-shadow: none;
+}
+body.about-page .feature-card:hover h3 {
+  color: var(--white);
+}
+
+/* About page: forest picture gets the same gold frame and hover zoom */
+body.about-page section img {
+  border: 1px solid var(--gold-500);
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+  transition: transform 0.4s ease;
+}
+body.about-page section img:hover {
+  transform: scale(1.02);
+}
