@@ -1034,7 +1034,7 @@ body.admissions-page .page-hero-art {
 
 /* Picture as the full Academics page background */
 body.academics-page {
-  background: url("sky.jpg") center/cover no-repeat fixed;
+  background: url("sky.gif") center/cover no-repeat fixed;
   min-height: 100vh;
 }
 
