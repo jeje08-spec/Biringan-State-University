@@ -1,197 +1,111 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#4B1B6F">
-<title>Contact - Biringan State University</title>
-<style>
-  :root {
-    --purple-900: #2A0F40;
-    --purple-700: #4B1B6F;
-    --purple-500: #7A3FA8;
-    --purple-100: #F1E8FA;
-    --gold-500: #D4A437;
-    --gold-300: #F2D27A;
-    --ink: #201530;
-    --paper: #FBF8FF;
-    --white: #FFFFFF;
-    --radius: 14px;
-    --shadow: 0 8px 24px rgba(42, 15, 64, 0.15);
-  }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body {
-    margin: 0;
-    font-family: "Georgia", "Times New Roman", serif;
-    color: var(--ink);
-    background: var(--paper);
-    line-height: 1.6;
-  }
-  a { color: var(--purple-700); text-decoration: none; }
-  a:hover { color: var(--gold-500); }
-  .wrap { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
-
-  /* Header */
-  header.site {
-    background: var(--purple-700);
-    border-bottom: 4px solid var(--gold-500);
-    position: sticky; top: 0; z-index: 50;
-  }
-  .nav {
-    max-width: 1100px; margin: 0 auto; padding: 12px 20px;
-    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
-  }
-  .brand { display: flex; align-items: center; gap: 12px; color: var(--white); }
-  .brand:hover { color: var(--gold-300); }
-  .seal {
-    width: 46px; height: 46px; border-radius: 50%;
-    background: radial-gradient(circle, var(--gold-300), var(--gold-500));
-    border: 2px solid var(--white);
-    display: grid; place-items: center; color: var(--purple-900);
-    font-weight: bold; font-size: 0.85rem;
-  }
-  .brand strong { display: block; font-size: 1.05rem; }
-  .brand span { display: block; color: var(--gold-300); font-style: italic; font-size: 0.9rem; }
-  .nav-toggle { display: none; }
-  .menu-btn {
-    display: none; border: 1px solid var(--gold-500); color: var(--gold-300);
-    border-radius: 8px; padding: 6px 12px; cursor: pointer;
-  }
-  .nav-links {
-    list-style: none; margin: 0; padding: 0;
-    display: flex; gap: 6px; align-items: center; flex-wrap: wrap;
-  }
-  .nav-links a {
-    color: var(--white); padding: 8px 10px; border-radius: 8px; font-size: 0.95rem;
-  }
-  .nav-links a:hover, .nav-links a.active { background: var(--purple-500); color: var(--gold-300); }
-  .nav-links .apply { background: var(--gold-500); color: var(--purple-900); font-weight: bold; }
-  .nav-links .apply:hover { background: var(--gold-300); color: var(--purple-900); }
-
-  /* Page hero */
-  .hero {
-    background:
-      radial-gradient(circle at 80% 20%, rgba(212, 164, 55, 0.35), transparent 40%),
-      linear-gradient(135deg, var(--purple-900), var(--purple-700) 60%, var(--purple-500));
-    color: var(--white);
-    padding: 90px 20px 80px;
-    text-align: center;
-  }
-  .hero h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); margin: 0 0 16px; line-height: 1.15; }
-  .hero p { max-width: 680px; margin: 0 auto; font-size: 1.1rem; color: #ebe1f7; }
-
-  /* Buttons */
-  .btn {
-    display: inline-block; padding: 12px 26px; border-radius: 999px;
-    font: inherit; font-weight: bold; border: 2px solid transparent; cursor: pointer;
-  }
-  .btn-gold { background: var(--gold-500); color: var(--purple-900); border: none; }
-  .btn-gold:hover { background: var(--gold-300); color: var(--purple-900); }
-
-  /* Content */
-  section.block { padding: 64px 0; }
-  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; }
-  .eyebrow {
-    display: flex; align-items: center; gap: 10px;
-    font-size: 0.75rem; font-weight: bold; letter-spacing: 1.5px; text-transform: uppercase;
-    color: var(--purple-700); margin-bottom: 14px;
-  }
-  .eyebrow::before {
-    content: ""; display: inline-block; width: 26px; height: 3px; background: var(--gold-500);
-  }
-
-  /* Form */
-  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-  .field { margin-bottom: 18px; }
-  .field label { display: block; font-weight: bold; font-size: 0.9rem; margin-bottom: 6px; color: var(--purple-900); }
-  .field input, .field select, .field textarea {
-    width: 100%; padding: 10px 12px; font: inherit; color: var(--ink);
-    background: var(--white); border: 1px solid #d9cce6; border-radius: 10px;
-  }
-  .field textarea { min-height: 140px; resize: vertical; }
-  .field input:focus, .field select:focus, .field textarea:focus {
-    outline: 2px solid var(--gold-500); outline-offset: 1px; border-color: var(--gold-500);
-  }
-
-  /* Info panel */
-  .panel {
-    background: var(--white); border-radius: var(--radius); padding: 26px;
-    box-shadow: var(--shadow); border-top: 4px solid var(--gold-500);
-  }
-  .panel h3 { margin: 0 0 14px; color: var(--purple-700); }
-  .contact-line { margin: 0 0 10px; color: #4a3d5c; }
-  .note { font-style: italic; color: var(--purple-700); margin: 14px 0 0; }
-  .map {
-    margin-top: 18px; height: 240px; border-radius: 10px;
-    background: var(--purple-100); color: var(--purple-700); font-style: italic;
-    display: grid; place-items: center; border: 1px dashed var(--purple-500);
-  }
-
-  /* Footer */
-  footer.site {
-    background: var(--purple-900); color: #d8cbe8; padding: 56px 20px 20px;
-    border-top: 4px solid var(--gold-500);
-  }
-  footer.site h3 { color: var(--white); margin: 0 0 4px; font-size: 1.1rem; }
-  footer.site em { color: var(--gold-300); }
-  footer.site p { margin: 8px 0; }
-  footer.site a { color: #d8cbe8; }
-  footer.site a:hover { color: var(--gold-300); }
-  .copyright {
-    text-align: center; margin-top: 40px; padding-top: 18px;
-    border-top: 1px solid rgba(242, 210, 122, 0.25); font-size: 0.9rem;
-  }
-
-  /* Responsive */
-  @media (max-width: 860px) {
-    .split { grid-template-columns: 1fr; gap: 40px; }
-    .menu-btn { display: inline-block; }
-    .nav-links {
-      display: none; width: 100%; flex-direction: column; align-items: stretch; padding-bottom: 10px;
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Contact - Biringan State University">
+  <meta name="theme-color" content="#4B1B6F">
+  <title>Contact - Biringan State University</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Form, info panel, and map (Contact page only) */
+    .split { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .field { margin-bottom: 18px; }
+    .field label { display: block; font-weight: bold; font-size: 0.9rem; margin-bottom: 6px; color: var(--purple-900); }
+    .field input, .field select, .field textarea {
+      width: 100%; padding: 10px 12px; font: inherit; color: var(--ink);
+      background: var(--white); border: 1px solid #d9cce6; border-radius: 10px;
     }
-    #nav-toggle:checked ~ .nav-links { display: flex; }
-  }
-  @media (max-width: 600px) {
-    .row { grid-template-columns: 1fr; }
-  }
-</style>
+    .field textarea { min-height: 140px; resize: vertical; }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      outline: 2px solid var(--gold-500); outline-offset: 1px; border-color: var(--gold-500);
+    }
+    .panel {
+      background: var(--white); border-radius: var(--radius); padding: 26px;
+      box-shadow: var(--shadow); border-top: 4px solid var(--gold-500);
+    }
+    .panel h3 { margin: 0 0 14px; color: var(--purple-700); }
+    .contact-line { margin: 0 0 10px; color: #4a3d5c; }
+    .note { font-style: italic; color: var(--purple-700); margin: 14px 0 0; }
+    .map {
+      margin-top: 18px; height: 240px; border-radius: 10px;
+      background: var(--purple-100); color: var(--purple-700); font-style: italic;
+      display: grid; place-items: center; border: 1px dashed var(--purple-500);
+    }
+    @media (max-width: 860px) { .split { grid-template-columns: 1fr; gap: 40px; } }
+    @media (max-width: 600px) { .row { grid-template-columns: 1fr; } }
+  </style>
 </head>
-<body>
+<body class="contact-page">
 
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- Utility bar -->
+<div class="utility">
+  <div class="wrap">
+    <nav aria-label="Utility">
+      <a href="#">Faculty &amp; staff</a>
+      <a href="#">University news</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <form class="search" role="search" id="siteSearch">
+      <input type="search" id="searchInput" aria-label="Search the university website" placeholder="Search the university website">
+      <button type="submit">Go</button>
+    </form>
+  </div>
+</div>
+<div class="search-results" id="searchResults" aria-live="polite">
+  <ul id="searchList"></ul>
+</div>
+
+<!-- Header -->
 <header class="site">
-  <nav class="nav">
-    <a href="index.html" class="brand">
-      <div class="seal">BSU</div>
-      <div><strong>Biringan State University</strong><span>The Mythical Engineering University</span></div>
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <span class="seal" aria-hidden="true">B</span>
+      <span>
+        <strong>Biringan State University</strong>
+        <small>The Mythical Engineering University</small>
+      </span>
     </a>
-    <input type="checkbox" id="nav-toggle" class="nav-toggle">
-    <label for="nav-toggle" class="menu-btn">☰ Menu</label>
-    <ul class="nav-links">
-      <li><a href="index.html">Home</a></li>
-      <li><a href="about.html">About</a></li>
-      <li><a href="admissions.html">Admissions</a></li>
-      <li><a href="academics.html">Academics</a></li>
-      <li><a href="faculty.html">Faculty</a></li>
-      <li><a href="student-life.html">Student Life</a></li>
-      <li><a href="news.html">News</a></li>
-      <li><a href="contact.html" class="active">Contact</a></li>
-      <li><a href="admissions.html" class="apply">Apply</a></li>
-    </ul>
-  </nav>
+    <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mainNav">☰ Menu</button>
+    <nav class="main-nav" id="mainNav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="admissions.html">Admissions</a>
+      <a href="academics.html">Academics</a>
+      <a href="faculty.html">Faculty</a>
+      <a href="student-life.html">Student Life</a>
+      <a href="news.html">News</a>
+      <a href="contact.html" class="active">Contact</a>
+      <a href="admissions.html" class="apply">Apply</a>
+    </nav>
+  </div>
 </header>
 
-<main>
-  <section class="hero">
+<!-- Page header -->
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="index.html">Home</a> / Contact
+    </nav>
+    <div class="page-eyebrow">Get in Touch</div>
     <h1>Contact Us</h1>
     <p>Send a message to the Office of Admissions. A mentor will reply soon.</p>
-  </section>
+  </div>
+  <div class="page-hero-art" aria-hidden="true"></div>
+</div>
 
+<main id="main">
   <section class="block">
     <div class="wrap split">
       <div>
-        <div class="eyebrow">Contact Us</div>
-        <form action="thanks.html" method="get">
+        <div class="sec-head">
+          <div class="eyebrow">Contact Us</div>
+          <h2>Send us a message</h2>
+        </div>
+        <form action="thanks.html" method="get" style="margin-top: 28px;">
           <div class="row">
             <div class="field"><label for="fn">Full name</label><input id="fn" type="text" required></div>
             <div class="field"><label for="fe">Email</label><input id="fe" type="email" required></div>
@@ -224,23 +138,88 @@
   </section>
 </main>
 
+<!-- Footer -->
 <footer class="site">
   <div class="wrap">
-    <h3>Biringan State University</h3>
-    <p><em>The Mythical Engineering University</em></p>
-    <p>
-      <a href="index.html">Home</a> ·
-      <a href="about.html">About</a> ·
-      <a href="admissions.html">Admissions</a> ·
-      <a href="academics.html">Academics</a> ·
-      <a href="faculty.html">Faculty</a> ·
-      <a href="student-life.html">Student Life</a> ·
-      <a href="news.html">News</a> ·
-      <a href="contact.html">Contact</a>
-    </p>
+    <div class="grid">
+      <div class="footer-brand">
+        <strong>Biringan State University</strong><br>
+        <em>The Mythical Engineering University</em>
+        <p style="margin-top:12px">Where engineers are forged with the wisdom of the diwata, the courage of the bayani, and the sparks of the sarimanok.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="admissions.html">Admissions</a></li>
+          <li><a href="academics.html">Academics</a></li>
+          <li><a href="faculty.html">Faculty</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Campus</h4>
+        <ul>
+          <li><a href="student-life.html">Student Life</a></li>
+          <li><a href="news.html">News</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Visit us</h4>
+        <ul>
+          <li><span class="placeholder">Add address</span></li>
+          <li><span class="placeholder">Add phone</span></li>
+          <li><span class="placeholder">Add email</span></li>
+          <li><span class="placeholder">Add office hours</span></li>
+        </ul>
+      </div>
+    </div>
     <div class="copyright">© 2026 Biringan State University. Built with the spirit of bayanihan.</div>
   </div>
 </footer>
 
+<script>
+  // Mobile menu
+  const toggle = document.getElementById('menuToggle');
+  const nav = document.getElementById('mainNav');
+  toggle.addEventListener('click', () => {
+    const open = nav.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open);
+  });
+
+  // Site search
+  const items = [
+    { t: 'Home', u: 'index.html' },
+    { t: 'About', u: 'about.html' },
+    { t: 'Admissions: requirements, fees, and deadlines', u: 'admissions.html' },
+    { t: 'Academics: our five engineering programs', u: 'academics.html' },
+    { t: 'Faculty', u: 'faculty.html' },
+    { t: 'Student Life: clubs, events, and the photo gallery', u: 'student-life.html' },
+    { t: 'News: Bulan Night, Alamat writing contest, and Bayani Fest', u: 'news.html' },
+    { t: 'Contact', u: 'contact.html' }
+  ];
+  const form = document.getElementById('siteSearch');
+  const input = document.getElementById('searchInput');
+  const box = document.getElementById('searchResults');
+  const list = document.getElementById('searchList');
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const q = input.value.trim().toLowerCase();
+    list.innerHTML = '';
+    if (!q) { box.classList.remove('open'); return; }
+    const hits = items.filter(i => i.t.toLowerCase().includes(q));
+    if (hits.length === 0) {
+      list.innerHTML = '<li>No results for "' + q.replace(/</g, '&lt;') + '".</li>';
+    } else {
+      hits.forEach(h => {
+        const li = document.createElement('li');
+        const a = document.createElement('a');
+        a.href = h.u; a.textContent = h.t;
+        li.appendChild(a); list.appendChild(li);
+      });
+    }
+    box.classList.add('open');
+  });
+</script>
 </body>
 </html>
