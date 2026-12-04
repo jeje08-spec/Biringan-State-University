@@ -1068,3 +1068,22 @@ body.academics-page section.block .sec-head h2 {
   color: var(--gold-300);
   text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
 }
+
+/* Photo panel with purple and gold diagonal stripes (Academics page) */
+body.academics-page .page-hero {
+  background: #2A0F40;
+}
+body.academics-page .page-hero-art {
+  background:
+    linear-gradient(
+      105deg,
+      #2A0F40 0 20%,
+      #ffffff 20% 21.5%,
+      #4B1B6F 21.5% 25%,
+      #D4A437 25% 27%,
+      transparent 27% 100%
+    ),
+    linear-gradient(rgba(212, 164, 55, 0.35), rgba(212, 164, 55, 0.35)),
+    url("books.jpg") center / cover no-repeat;
+  background-color: var(--gold-500);
+}
