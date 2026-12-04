@@ -884,3 +884,17 @@ body.about-page section.block .sec-head h2 {
   color: #fff;
   text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
 }
+
+/* History text in a purple and gold card (About page) */
+body.about-page .history-card {
+  margin-top: 28px;
+  max-width: 680px;
+}
+body.about-page .history-card p {
+  margin: 0;
+  padding: 22px 24px 24px;
+  color: #ebe1f7;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  text-shadow: none;
+}
