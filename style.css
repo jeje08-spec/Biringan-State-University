@@ -944,3 +944,32 @@ body.about-page section .intro-card:hover {
   border-color: var(--gold-300);
   box-shadow: 0 10px 24px rgba(212, 164, 55, 0.35);
 }
+
+/* Picture as the full Admissions page background */
+body.admissions-page {
+  background: url("images/admissions-bg.jpg") center/cover no-repeat fixed;
+  min-height: 100vh;
+}
+
+/* Let the picture show through the sections */
+body.admissions-page section {
+  background: transparent !important;
+}
+
+/* White headings and text over the picture */
+body.admissions-page section h2,
+body.admissions-page section .eyebrow,
+body.admissions-page section > .wrap > p {
+  color: #fff;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
+}
+
+/* Keep the text in the white cards dark and readable */
+body.admissions-page .feature-card h3 {
+  color: var(--ink);
+  text-shadow: none;
+}
+body.admissions-page .feature-card p {
+  color: #5a4d6b;
+  text-shadow: none;
+}
