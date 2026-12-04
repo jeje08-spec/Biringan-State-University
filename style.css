@@ -734,3 +734,23 @@ body.student-life .info-card:hover .info-link {
 body.student-life .info-card:hover h3 {
   color: var(--white);
 }
+
+/* Dark header background (Student Life page) */
+body.student-life .page-hero {
+  background: #14141a;
+}
+
+/* Photo panel with diagonal stripes and red tint */
+body.student-life .page-hero-art {
+  background:
+    linear-gradient(
+      105deg,
+      #14141a 0 20%,
+      #ffffff 20% 21.5%,
+      #22232a 21.5% 25%,
+      #e30613 25% 27%,
+      transparent 27% 100%
+    ),
+    linear-gradient(rgba(227, 6, 19, 0.35), rgba(227, 6, 19, 0.35)),
+    url("student-life2.jpg") center / cover no-repeat;
+}
