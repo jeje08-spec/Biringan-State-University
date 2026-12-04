@@ -1088,15 +1088,16 @@ body.academics-page .page-hero-art {
   background-color: var(--gold-500);
 }
 
-/* News page: footer sits at the very bottom, no white gap */
+/* News page: footer sits at the very bottom, light content area */
 body.news-page {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
-  background: var(--purple-900);
+  background: var(--paper);
 }
 body.news-page main {
   flex: 1;
+  background: var(--paper);
 }
 body.news-page footer.site {
   margin-top: auto;
