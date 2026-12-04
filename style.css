@@ -1062,3 +1062,9 @@ body.academics-page .college-card p {
   color: #5a4d6b;
   text-shadow: none;
 }
+
+/* Gold section headings on the Academics page */
+body.academics-page section h2 {
+  color: var(--gold-300);
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
+}
