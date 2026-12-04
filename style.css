@@ -1148,6 +1148,6 @@ body.news-page .page-hero-art {
       transparent 27% 100%
     ),
     linear-gradient(rgba(212, 164, 55, 0.35), rgba(212, 164, 55, 0.35)),
-    url("announcement.jpg") right center / 100% 100% no-repeat;
+    url("announcement.jpg") right center / contain no-repeat;
   background-color: var(--gold-500);
 }
