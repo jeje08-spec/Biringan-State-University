@@ -1121,13 +1121,14 @@ body.news-page section.block .eyebrow {
   text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
 }
 
-/* Pagination numbers on the News page: white, gold on hover */
-body.news-page .pagination a {
+/* Pagination buttons on the News page: white, gold on hover */
+body.news-page a.btn-outline-purple {
   color: #fff;
   border-color: #fff;
-  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  transition: color 0.2s ease, border-color 0.2s ease;
 }
-body.news-page .pagination a:hover {
+body.news-page a.btn-outline-purple:hover {
   color: var(--gold-300);
   border-color: var(--gold-300);
+  background: transparent;
 }
