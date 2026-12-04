@@ -915,3 +915,22 @@ body.about-page .intro-card p {
   line-height: 1.7;
   text-shadow: none;
 }
+
+/* Solid purple box for the About page intro text */
+body.about-page section .intro-card {
+  background: var(--purple-900);
+  border: 1px solid var(--gold-500);
+  border-top: 4px solid var(--gold-500);
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(42, 15, 64, 0.5);
+  margin: 0;
+  overflow: hidden;
+}
+body.about-page section .intro-card p {
+  margin: 0;
+  padding: 24px 28px;
+  color: #fff;
+  font-size: 1rem;
+  line-height: 1.7;
+  text-shadow: none;
+}
