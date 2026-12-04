@@ -1218,3 +1218,9 @@ body.contact-page section.block .eyebrow {
   color: var(--gold-300);
   text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
 }
+
+/* Photo in the Student Life home section */
+.life-visual .life-photo {
+  object-fit: cover;
+  height: auto;
+}
