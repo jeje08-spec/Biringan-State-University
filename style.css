@@ -898,3 +898,20 @@ body.about-page .history-card p {
   line-height: 1.7;
   text-shadow: none;
 }
+
+/* Purple and gold box for the About page intro text */
+body.about-page .intro-card {
+  background: linear-gradient(90deg, var(--purple-900), var(--purple-700));
+  border: 1px solid var(--gold-500);
+  border-top: 3px solid var(--gold-500);
+  border-radius: 10px;
+  margin-top: 0;
+}
+body.about-page .intro-card p {
+  margin: 0;
+  padding: 22px 24px 24px;
+  color: #ebe1f7;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  text-shadow: none;
+}
