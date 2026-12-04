@@ -979,3 +979,21 @@ body.admissions-page section.block .sec-head h2 {
   color: var(--gold-300);
   text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
 }
+
+/* Purple and gold box around the Scholarships section (Admissions page) */
+body.admissions-page .scholarship-box {
+  background: linear-gradient(90deg, var(--purple-900), var(--purple-700));
+  border: 1px solid var(--gold-500);
+  border-top: 4px solid var(--gold-500);
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(42, 15, 64, 0.5);
+  padding: 28px 32px;
+}
+body.admissions-page .scholarship-box p {
+  margin: 20px 0 0 !important;
+  max-width: none;
+  color: #ebe1f7 !important;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  text-shadow: none;
+}
