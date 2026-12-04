@@ -677,3 +677,60 @@ body.student-life .gallery-card figcaption::before {
 body.student-life .gallery-card:hover figcaption {
   color: var(--white);
 }
+
+/* Match the gallery design on the Find your people cards */
+body.student-life .info-card {
+  background: var(--purple-900);
+  border: 1px solid var(--gold-500);
+  box-shadow: none;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+body.student-life .info-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 24px rgba(212, 164, 55, 0.35);
+}
+body.student-life .info-card img {
+  height: 200px;
+  transition: transform 0.4s ease;
+}
+body.student-life .info-card:hover img {
+  transform: scale(1.05);
+}
+body.student-life .info-body {
+  background: linear-gradient(90deg, var(--purple-900), var(--purple-700));
+  border-top: 3px solid var(--gold-500);
+  padding: 16px 18px 18px;
+}
+body.student-life .info-card h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 8px;
+  font-size: 0.95rem;
+  color: var(--gold-300);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+body.student-life .info-card h3::before {
+  content: "";
+  width: 22px;
+  height: 3px;
+  background: var(--gold-500);
+  flex-shrink: 0;
+}
+body.student-life .info-card p {
+  color: #ebe1f7;
+  font-size: 0.9rem;
+}
+body.student-life .info-link {
+  color: var(--gold-300);
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  letter-spacing: 1.5px;
+}
+body.student-life .info-card:hover .info-link {
+  color: var(--white);
+}
+body.student-life .info-card:hover h3 {
+  color: var(--white);
+}
