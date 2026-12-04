@@ -1031,3 +1031,34 @@ body.admissions-page .page-hero-art {
     url("exam.jpg") center / cover no-repeat;
   background-color: var(--gold-500);
 }
+
+/* Picture as the full Academics page background */
+body.academics-page {
+  background: url("sky.jpg") center/cover no-repeat fixed;
+  min-height: 100vh;
+}
+
+/* Let the picture show through the sections */
+body.academics-page section {
+  background: transparent !important;
+}
+
+/* White headings and text over the picture */
+body.academics-page section h2,
+body.academics-page section .eyebrow,
+body.academics-page section > .wrap > p {
+  color: #fff;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
+}
+
+/* Keep the text in the white cards dark and readable */
+body.academics-page .feature-card h3,
+body.academics-page .college-card h3 {
+  color: var(--ink);
+  text-shadow: none;
+}
+body.academics-page .feature-card p,
+body.academics-page .college-card p {
+  color: #5a4d6b;
+  text-shadow: none;
+}
