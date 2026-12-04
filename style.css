@@ -1084,6 +1084,6 @@ body.academics-page .page-hero-art {
       transparent 27% 100%
     ),
     linear-gradient(rgba(212, 164, 55, 0.35), rgba(212, 164, 55, 0.35)),
-    url("books.jpg") center 30% / cover no-repeat;
+    url("books.jpg") center 60% / cover no-repeat;
   background-color: var(--gold-500);
 }
