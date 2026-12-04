@@ -934,3 +934,13 @@ body.about-page section .intro-card p {
   line-height: 1.7;
   text-shadow: none;
 }
+
+/* Hover animation for the About page intro box */
+body.about-page section .intro-card {
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+body.about-page section .intro-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--gold-300);
+  box-shadow: 0 10px 24px rgba(212, 164, 55, 0.35);
+}
