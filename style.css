@@ -642,3 +642,38 @@ body.student-life .info-link {
 body.student-life .info-link:hover {
   color: var(--gold-500);
 }
+
+/* Styled gallery captions (Student Life page) */
+body.student-life .gallery-card {
+  background: var(--purple-900);
+  border: 1px solid var(--gold-500);
+}
+body.student-life .gallery-card img {
+  transition: transform 0.4s ease;
+}
+body.student-life .gallery-card:hover img {
+  transform: scale(1.05);
+}
+body.student-life .gallery-card figcaption {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 18px;
+  background: linear-gradient(90deg, var(--purple-900), var(--purple-700));
+  color: var(--gold-300);
+  font-size: 0.8rem;
+  font-weight: bold;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  border-top: 3px solid var(--gold-500);
+}
+body.student-life .gallery-card figcaption::before {
+  content: "";
+  width: 22px;
+  height: 3px;
+  background: var(--gold-500);
+  flex-shrink: 0;
+}
+body.student-life .gallery-card:hover figcaption {
+  color: var(--white);
+}
