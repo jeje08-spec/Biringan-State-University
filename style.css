@@ -592,3 +592,53 @@ body.student-life .gallery-card figcaption {
 body.student-life .gallery-card::before {
   z-index: 2;
 }
+
+/* Info cards with pictures (Student Life page) */
+body.student-life .info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 22px;
+  margin-top: 36px;
+}
+body.student-life .info-card {
+  position: relative;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid #e6dcef;
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+}
+body.student-life .info-card::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 5px;
+  z-index: 2;
+  background: linear-gradient(90deg, var(--gold-500) 0 70%, var(--purple-900) 70% 100%);
+}
+body.student-life .info-card img {
+  display: block;
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+body.student-life .info-body {
+  padding: 22px 24px 24px;
+}
+body.student-life .info-card h3 {
+  margin: 0 0 8px;
+  font-size: 1.15rem;
+  color: var(--ink);
+}
+body.student-life .info-card p {
+  margin: 0 0 14px;
+  color: #5a4d6b;
+  font-size: 0.95rem;
+}
+body.student-life .info-link {
+  font-weight: bold;
+  color: var(--purple-700);
+}
+body.student-life .info-link:hover {
+  color: var(--gold-500);
+}
