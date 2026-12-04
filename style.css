@@ -1087,3 +1087,17 @@ body.academics-page .page-hero-art {
     url("books.jpg") center 80% / cover no-repeat;
   background-color: var(--gold-500);
 }
+
+/* News page: footer sits at the very bottom, no white gap */
+body.news-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: var(--purple-900);
+}
+body.news-page main {
+  flex: 1;
+}
+body.news-page footer.site {
+  margin-top: auto;
+}
