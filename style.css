@@ -947,7 +947,7 @@ body.about-page section .intro-card:hover {
 
 /* Picture as the full Admissions page background */
 body.admissions-page {
-  background: url("images/admissions-bg.jpg") center/cover no-repeat fixed;
+  background: url("road.png") center/cover no-repeat fixed;
   min-height: 100vh;
 }
 
