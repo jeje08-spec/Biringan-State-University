@@ -1225,8 +1225,8 @@ body.contact-page section.block .eyebrow {
   height: auto;
 }
 
-/* Faculty cards: photo fills the whole frame, no black side bars */
-body.faculty-page .member .pic {
+/* Faculty orbit cards: photo fills the whole frame, no black side bars */
+.orbit-section .member .pic {
   object-fit: cover;
   object-position: center;
   background-color: var(--purple-900);
