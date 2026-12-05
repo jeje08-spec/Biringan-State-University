@@ -3,7 +3,7 @@
 # 🏛️ Biringan State University (BSU) — Official Website
 **The Premier Institution for Applied Folklore and Mythical Engineering**
 
-![BSU Banner](https://via.placeholder.com/1200x300/2a0a4a/ffd700?text=Biringan+State+University+%7C+Est.+1143)
+![Biringan State University Header](BIRINGAN%20STATE%20UNIVERSITY%20(2).png)
 
 ## 📖 Project Overview
 This is the official static website for **Biringan State University**. 
