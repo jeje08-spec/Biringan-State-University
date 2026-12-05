@@ -1,0 +1,126 @@
+/* =====================================================================
+   Biringan State University - Ambient pixel animations
+   Pure CSS. No JavaScript. No image changes.
+   Apply any class to an <img> or <div>. Example:
+     <img src="kapre.png" class="anim-idle" alt="Kapre">
+   ===================================================================== */
+
+/* ---------- 1. Character idle: gentle bob ---------- */
+@keyframes ambient-idle {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-3px); }
+}
+.anim-idle {
+  will-change: transform;
+  animation: ambient-idle 2.4s steps(4) infinite;
+}
+
+/* ---------- 2. Talking / chatter: quick head nod + squash ---------- */
+@keyframes ambient-talk {
+  0%, 100% { transform: translateY(0) scaleY(1); }
+  25%      { transform: translateY(-1px) scaleY(.97); }
+  50%      { transform: translateY(0) scaleY(1.02); }
+  75%      { transform: translateY(-1px) scaleY(.98); }
+}
+.anim-talk {
+  will-change: transform;
+  transform-origin: 50% 100%;
+  animation: ambient-talk .5s steps(4) infinite;
+}
+
+/* ---------- 3. Blinking: slow opacity flicker ----------
+   Best on a small overlay (eye shape, glow spot) positioned over the art.
+   Applied to a whole image it dims the entire picture for a moment. */
+@keyframes ambient-blink {
+  0%, 92%, 100% { opacity: 1; }
+  94%, 96%      { opacity: 0; }
+}
+.anim-blink {
+  will-change: opacity;
+  animation: ambient-blink 4s steps(1) infinite;
+}
+
+/* ---------- 4. Ambient glow / pulse: soft magical halo ---------- */
+@keyframes ambient-glow {
+  0%, 100% { filter: drop-shadow(0 0 3px rgba(255, 215, 106, .5)); }
+  50%      { filter: drop-shadow(0 0 12px rgba(255, 215, 106, .95)); }
+}
+.anim-glow {
+  will-change: filter;
+  animation: ambient-glow 2s steps(4) infinite;
+}
+
+/* ---------- 5. Floating / drifting: slow airborne motion ---------- */
+@keyframes ambient-float {
+  0%, 100% { transform: translate(0, 0); }
+  25%      { transform: translate(4px, -6px); }
+  50%      { transform: translate(0, -10px); }
+  75%      { transform: translate(-4px, -6px); }
+}
+.anim-float {
+  will-change: transform;
+  animation: ambient-float 6s steps(8) infinite;
+}
+
+/* ---------- 6. Environmental sway: rooted at the base ---------- */
+@keyframes ambient-sway {
+  0%, 100% { transform: rotate(-1.5deg); }
+  50%      { transform: rotate(1.5deg); }
+}
+.anim-sway {
+  will-change: transform;
+  transform-origin: 50% 100%;
+  animation: ambient-sway 5s steps(6) infinite alternate;
+}
+
+/* ---------- 7. Shimmer / sparkle: quick opacity flash ---------- */
+@keyframes ambient-shimmer {
+  0%, 70%, 100% { opacity: 1; filter: brightness(1); }
+  80%           { opacity: .55; filter: brightness(1.6); }
+  90%           { opacity: 1; filter: brightness(1.3); }
+}
+.anim-shimmer {
+  will-change: opacity, filter;
+  animation: ambient-shimmer 1.6s steps(5) infinite;
+}
+
+/* ---------- 8. Creeping / fluttering: irregular skew ---------- */
+@keyframes ambient-flutter {
+  0%   { transform: skewX(0deg) rotate(0deg); }
+  15%  { transform: skewX(4deg) rotate(-2deg); }
+  30%  { transform: skewX(-3deg) rotate(1deg); }
+  45%  { transform: skewX(2deg) rotate(-1deg); }
+  60%  { transform: skewX(-5deg) rotate(2deg); }
+  80%  { transform: skewX(1deg) rotate(0deg); }
+  100% { transform: skewX(0deg) rotate(0deg); }
+}
+.anim-flutter {
+  will-change: transform;
+  transform-origin: 50% 50%;
+  animation: ambient-flutter 3.3s steps(7) infinite;
+}
+
+/* ---------- Combination helpers ----------
+   Stack two effects on one element, e.g. a floating spirit that glows.
+   Use the combo class instead of two classes, since both would set animation. */
+.anim-float-glow {
+  will-change: transform, filter;
+  animation:
+    ambient-float 6s steps(8) infinite,
+    ambient-glow 2s steps(4) infinite;
+}
+
+/* ---------- Staggered timing ----------
+   Use on several similar sprites so they do not move in lockstep. */
+.delay-1 { animation-delay: -.6s; }
+.delay-2 { animation-delay: -1.2s; }
+.delay-3 { animation-delay: -1.8s; }
+.delay-4 { animation-delay: -2.4s; }
+
+/* ---------- Accessibility: stop motion for reduced-motion users ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .anim-idle, .anim-talk, .anim-blink, .anim-glow, .anim-float,
+  .anim-sway, .anim-shimmer, .anim-flutter, .anim-float-glow {
+    animation: none !important;
+  }
+}
