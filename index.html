@@ -962,44 +962,12 @@
 </main>
 
 <!-- Footer -->
-<footer class="site">
-  <div class="wrap">
-    <div class="grid">
-      <div class="footer-brand">
-        <strong>Biringan State University</strong><br>
-        <em>The Mythical Engineering University</em>
-        <p style="margin-top:12px">Where engineers are forged with the wisdom of the diwata, the courage of the bayani, and the sparks of the sarimanok.</p>
-      </div>
-      <div>
-        <h4>Explore</h4>
-        <ul>
-          <li><a href="about.html">About</a></li>
-          <li><a href="admissions.html">Admissions</a></li>
-          <li><a href="academics.html">Academics</a></li>
-          <li><a href="faculty.html">Faculty</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Campus</h4>
-        <ul>
-          <li><a href="student-life.html">Student Life</a></li>
-          <li><a href="news.html">News</a></li>
-          <li><a href="contact.html">Contact</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Visit us</h4>
-        <ul>
-          <li><span class="placeholder">Add address</span></li>
-          <li><span class="placeholder">Add phone</span></li>
-          <li><span class="placeholder">Add email</span></li>
-          <li><span class="placeholder">Add office hours</span></li>
-        </ul>
-      </div>
-    </div>
-    <div class="copyright">© 2026 Biringan State University. Built with the spirit of bayanihan.</div>
-  </div>
-</footer>
+<div id="site-footer"></div>
+<script>
+  fetch('footer.html')
+    .then(r => r.text())
+    .then(html => document.getElementById('site-footer').innerHTML = html);
+</script>
 
 <!-- Floating helper creature (HTML and CSS only) -->
 <div class="helper" id="helper">
