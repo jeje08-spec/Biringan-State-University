@@ -1224,3 +1224,10 @@ body.contact-page section.block .eyebrow {
   object-fit: cover;
   height: auto;
 }
+
+/* Faculty cards: photo fills the whole frame, no black side bars */
+body.faculty-page .member .pic {
+  object-fit: cover;
+  object-position: center;
+  background-color: var(--purple-900);
+}
