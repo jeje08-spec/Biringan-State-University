@@ -35,6 +35,31 @@
     65% { transform: translate(calc(var(--lx) * 0.65), calc(var(--ly) * 0.68)) rotate(380deg); } 90% { opacity: 0.9; } 100% { transform: translate(var(--lx), var(--ly)) rotate(560deg); opacity: 0; } }
   @media (prefers-reduced-motion: reduce) { .alive * { animation: none !important; } .alive .wind, .alive .leaf, .alive .ember, .alive .shoot { display: none; } }
 </style>
+<style>
+  /* ===== Pixel art cards ===== */
+  .art-card .art { display: block; width: 100%; aspect-ratio: 16 / 9; margin-bottom: 14px; border: 3px solid var(--gold-500); background: #12061c; image-rendering: pixelated; }
+  .art .float { animation: art-float 2.4s steps(4) infinite alternate; }
+  .art .pulse { animation: art-pulse 1.2s steps(4) infinite alternate; }
+  .art .twinkle { animation: art-pulse 0.7s steps(2) infinite alternate; }
+  .art .flame { transform-box: fill-box; transform-origin: 50% 100%; animation: art-flame 0.4s steps(3) infinite alternate; }
+  .art .rise { animation: art-rise 2.6s steps(10) infinite; }
+  .art .spin { transform-box: fill-box; transform-origin: center; animation: art-spin 8s steps(40) infinite; }
+  @keyframes art-float { from { transform: translateY(-1px); } to { transform: translateY(1px); } }
+  @keyframes art-pulse { from { opacity: 0.35; } to { opacity: 1; } }
+  @keyframes art-flame { from { transform: scale(0.85, 0.9); } to { transform: scale(1.15, 1.2); } }
+  @keyframes art-rise { from { transform: translate(-4px, 2px); opacity: 1; } to { transform: translate(8px, -2px); opacity: 0; } }
+  @keyframes art-spin { to { transform: rotate(360deg); } }
+  .timeline { display: grid; gap: 24px; margin-top: 28px; }
+  .era { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 24px; align-items: center; text-align: left; }
+  .era .art { margin: 0; }
+  .era .when { font-size: 0.78rem; color: var(--purple-700); text-transform: uppercase; letter-spacing: 1px; font-weight: bold; }
+  .era h3 { margin: 6px 0 10px; }
+  .grid-heading { color: var(--gold-300); margin: 40px 0 16px; font-size: 1.35rem; text-shadow: 0 2px 8px #000; }
+  .grid-note { color: #fff; text-shadow: 0 2px 6px #000; }
+  .units { display: block; margin-top: 10px; font-weight: bold; font-size: 0.8rem; color: var(--purple-700); }
+  @media (max-width: 760px) { .era { grid-template-columns: 1fr; } }
+  @media (prefers-reduced-motion: reduce) { .art g { animation: none !important; } }
+</style>
 </head>
 <body class="academics-page">
 <!-- Living background effects (HTML and CSS only) -->
@@ -250,8 +275,8 @@
       <a href="index.html">Home</a> / Academics
     </nav>
     <div class="page-eyebrow">Academics</div>
-    <h1>Academics</h1>
-    <p>Five engineering programs, each named after a figure from Philippine folklore.</p>
+    <h1>Find your path</h1>
+    <p>Find it before it finds you. Twenty degree programs and five special tracks, all rooted in Philippine folklore.</p>
   </div>
   <div class="page-hero-art" aria-hidden="true"></div>
 </div>
@@ -263,69 +288,191 @@
     <div class="wrap">
       <div class="sec-head">
         <div class="eyebrow">Colleges and Programs</div>
-        <h2>Find your path</h2>
+        <h2>The 20 Disciplines of Biringan</h2>
+        <p>Each program carries a heavier core of 7 or 8 units.</p>
       </div>
+      <h3 class="grid-heading">Hard Sciences and Engineering</h3>
       <div class="college-grid">
         <div class="college-card">
-          <h3>🏗️ BS Witchcraft (Mangkukulam Track)</h3>
-          <p class="tagline">Inspired by the Bahay Kubo and the builders of old.</p>
-          <p>Roads, bridges, and buildings that withstand earthquakes and floods.</p>
+          <h3>🐍 BS Bakunawa Seismology</h3>
+          <p class="tagline">Celestial serpents and tectonic plates.</p>
+          <p>Predict earthquakes by monitoring the moon-eating serpent, and design tremor-proof bunkers. Do not look directly at the moon during finals.</p><span class="units">8 core units</span>
         </div>
         <div class="college-card">
-          <h3>⚡ BA Pag-aanting</h3>
-          <p class="tagline">Harnessing the power of Kidlat, the lightning spirit.</p>
-          <p>Power systems, electronics, and renewable energy for every barangay.</p>
+          <h3>🐐 BS Sigbin Thermodynamics</h3>
+          <p class="tagline">Kinetic energy from backward-running cryptids.</p>
+          <p>A highly niche program on reversing entropy, featuring turbines powered by Sigbins running backwards. Humane handling and a signed waiver required.</p><span class="units">7 core units</span>
         </div>
         <div class="college-card">
-          <h3>⚙️ Bachelor in Kapre Forestry and Smoke Management</h3>
-          <p class="tagline">Crafted with the strength of the Bulul guardians.</p>
-          <p>Machines and systems that power farms, factories, and ships.</p>
+          <h3>🔥 BS Santelmo Plasma Physics</h3>
+          <p class="tagline">Containment of spontaneous spirit fire.</p>
+          <p>Bottle a floating fireball for renewable energy without burning down the dormitories. Lab coats are mandatory. Fireproof suits are strongly recommended.</p><span class="units">8 core units</span>
         </div>
         <div class="college-card">
-          <h3>💻 BS Engkanto Diplomacy</h3>
-          <p class="tagline">Guided by the Diwata of the Digital Stream.</p>
-          <p>Smart devices and intelligent systems for everyday life.</p>
+          <h3>🌳 BS Kapre Structural Engineering</h3>
+          <p class="tagline">Building for the giants.</p>
+          <p>Design bridges, buildings, and jeepney terminals that survive a 15-foot hairy giant stepping on them mid-cigar.</p><span class="units">7 core units</span>
         </div>
         <div class="college-card">
-          <h3>🌿 BS Tikbalang Navigation and Disorientation Studies</h3>
-          <p class="tagline">Protected by the Anito of the Forest and the Sea.</p>
-          <p>Protecting water, air, and land from the Bakunawa's hunger.</p>
+          <h3>🐎 BS Tikbalang Urban Planning</h3>
+          <p class="tagline">Navigating the chaotic layout of the spirit realm.</p>
+          <p>Tikbalangs are famously bad with directions, so design cities that keep them out of narrow alleys. Includes a practicum in the Biringan labyrinth.</p><span class="units">7 core units</span>
+        </div>
+      </div>
+      <h3 class="grid-heading">Biological and Environmental Sciences</h3>
+      <div class="college-grid">
+        <div class="college-card">
+          <h3>🌺 BS Diwata Botany</h3>
+          <p class="tagline">The cultivation of enchanted flora.</p>
+          <p>Care for sentient plants, harvest magical herbs ethically, and politely ask a Diwata before cutting down a tree for your thesis.</p><span class="units">7 core units</span>
+        </div>
+        <div class="college-card">
+          <h3>⛰️ BS Nuno Soil Science</h3>
+          <p class="tagline">Agronomy of the anthills.</p>
+          <p>Study the micro-ecosystems of the punso, negotiate land disputes with its residents, and say “Tabi-tabi po” before tilling.</p><span class="units">7 core units</span>
+        </div>
+        <div class="college-card">
+          <h3>🧪 BS Mangkukulam Pharmacology</h3>
+          <p class="tagline">The chemistry of curses and cures.</p>
+          <p>A pre-med program in traditional healing. Brew remedies and gayuma, and more importantly, learn to un-brew them when someone drinks the wrong vial.</p><span class="units">8 core units</span>
+        </div>
+        <div class="college-card">
+          <h3>🐸 BS Berberoka Marine Biology</h3>
+          <p class="tagline">The ecology of swamp spirits.</p>
+          <p>Study the voice-mimicking water spirit and the protocols for draining a haunted swamp without releasing ancient evils.</p><span class="units">7 core units</span>
+        </div>
+        <div class="college-card">
+          <h3>🍼 BS Tiyanak Neonatology</h3>
+          <p class="tagline">The study of the vampiric infant.</p>
+          <p>A high-risk medical program on safely lifting a Tiyanak from a crib with all fingers intact. Noise-cancelling headphones provided.</p><span class="units">8 core units</span>
+        </div>
+      </div>
+      <h3 class="grid-heading">Humanities, Arts, and Social Sciences</h3>
+      <div class="college-grid">
+        <div class="college-card">
+          <h3>🌕 BA Aswang Anthropology</h3>
+          <p class="tagline">Understanding the shapeshifters.</p>
+          <p>A sociological study of the Aswang: where the stories come from, what they eat, and how to integrate them into modern society.</p><span class="units">7 core units</span>
+        </div>
+        <div class="college-card">
+          <h3>🦇 BA Manananggal Aviation</h3>
+          <p class="tagline">The aerodynamics of the winged torso.</p>
+          <p>Aviation meets anatomy: how a Manananggal detaches and flies at speed. Not for anyone afraid of heights or garlic.</p><span class="units">7 core units</span>
+        </div>
+        <div class="college-card">
+          <h3>🪙 BA Duwende Economics</h3>
+          <p class="tagline">The gold standard of the underground.</p>
+          <p>Fiscal policy of the dwarf kingdom, and how to trade pesos for enchanted gold without being cursed by the exchange rate.</p><span class="units">7 core units</span>
+        </div>
+        <div class="college-card">
+          <h3>🐓 BA Sarimanok Ornithology and Art</h3>
+          <p class="tagline">The aesthetics of the mythical bird.</p>
+          <p>Study the colorful bird of Maranao legend: its calls, how to paint its feathers, and why it refuses to be caged.</p><span class="units">7 core units</span>
+        </div>
+        <div class="college-card">
+          <h3>📜 BA Biringan Law and Diplomacy</h3>
+          <p class="tagline">Treaties between mortals and spirits.</p>
+          <p>For future public servants. Master the loopholes of the Biringan Accord of 1143 and argue a case before a panel of irritated Anitos.</p><span class="units">8 core units</span>
+        </div>
+      </div>
+      <h3 class="grid-heading">Applied and Interdisciplinary Sciences</h3>
+      <div class="college-grid">
+        <div class="college-card">
+          <h3>💻 BS Engkanto Computer Science</h3>
+          <p class="tagline">Coding for the unseen.</p>
+          <p>Debug code possessed by a mischievous Engkanto and build firewalls that keep Santelmos out of the server room.</p><span class="units">8 core units</span>
+        </div>
+        <div class="college-card">
+          <h3>🦍 BS Amomongo Primatology</h3>
+          <p class="tagline">The study of the ape-like beast.</p>
+          <p>Field research tracking the Amomongo of Negros: tracking, tranquilizer safety, and the correct way to groom a giant.</p><span class="units">7 core units</span>
+        </div>
+        <div class="college-card">
+          <h3>🪶 BS Alan Anatomy</h3>
+          <p class="tagline">The biology of winged humanoids.</p>
+          <p>Examine the backward-fingered, winged Alan of northern Luzon legend through ethically sourced feathers and careful aerodynamics.</p><span class="units">7 core units</span>
+        </div>
+        <div class="college-card">
+          <h3>😴 BS Batibat Sleep Studies</h3>
+          <p class="tagline">The science of nightmares.</p>
+          <p>Sleep paralysis, dream management, and how to wake a classmate who is being sat on by a Batibat.</p><span class="units">7 core units</span>
+        </div>
+        <div class="college-card">
+          <h3>🧿 BS Agimat Engineering</h3>
+          <p class="tagline">The metallurgy of the amulet.</p>
+          <p>Our most prestigious program, taught by Pedro Penduko himself: forge anting-anting that actually work. Minor in blacksmithing, major in faith. Must not be afraid of lightning.</p><span class="units">8 core units</span>
         </div>
       </div>
     </div>
   </section>
-
-  <!-- Course list -->
+  <section class="block alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">Special Tracks</div>
+        <h2>Five ways to go deeper</h2>
+        <p>A track is an optional specialization inside its home program.</p>
+      </div>
+      <div class="college-grid">
+        <div class="college-card">
+          <h3>✨ WikaCraft Track</h3>
+          <p class="tagline">Under BS Mangkukulam Pharmacology</p>
+          <p>Inspired by the Babaylan and the builders of old: the old words that bind remedies, foundations, and angry elemental spirits.</p>
+        </div>
+        <div class="college-card">
+          <h3>⚡ Pag-aantig Lightning Track</h3>
+          <p class="tagline">Under BS Santelmo Plasma Physics</p>
+          <p>Harness Kidlat, the lightning spirit: power systems, electronics, and sky-borrowed renewable energy for every barangay.</p>
+        </div>
+        <div class="college-card">
+          <h3>🪵 Kapre Forestry and Smoke Management Track</h3>
+          <p class="tagline">Under BS Diwata Botany</p>
+          <p>Lumber, replanting, and the ethical harvest of magical hardwoods for enchanted houses.</p>
+        </div>
+        <div class="college-card">
+          <h3>📡 Engkanto Diplomacy Track</h3>
+          <p class="tagline">Under BS Engkanto Computer Science</p>
+          <p>Smart devices and intelligent systems for everyday life. Never plug in a gadget found in a cave. It will possess your router.</p>
+        </div>
+        <div class="college-card">
+          <h3>🧭 Tikbalang Navigation and Disorientation Studies Track</h3>
+          <p class="tagline">Under BS Tikbalang Urban Planning</p>
+          <p>Transport logistics and wayfinding through Biringan’s half-horse, half-human traffic jams.</p>
+        </div>
+      </div>
+    </div>
+  </section>
   <section class="block alt">
     <div class="wrap">
       <div class="sec-head">
         <div class="eyebrow">Course List</div>
         <h2>First-year courses</h2>
+        <p>Shared by all freshmen.</p>
       </div>
       <div class="feature-cards">
         <div class="feature-card">
           <h3>CE 101 - Engineering Drawing</h3>
-          <p>3 units</p>
+          <p>Learn to draw bridges. Then learn to draw them so the Nuno does not trip on them.<span class="units">3 units</span></p>
         </div>
         <div class="feature-card">
           <h3>EE 102 - Circuit Theory</h3>
-          <p>3 units</p>
+          <p>Harnessing the Santelmo in a jar. (Just kidding. We use copper wire.)<span class="units">3 units</span></p>
         </div>
         <div class="feature-card">
           <h3>ME 103 - Statics and Dynamics</h3>
-          <p>3 units</p>
+          <p>How much weight can a Kapre put on a bridge before it snaps?<span class="units">3 units</span></p>
         </div>
         <div class="feature-card">
           <h3>CS 104 - Programming Fundamentals</h3>
-          <p>3 units</p>
+          <p>Coding in Python. The Aswangs insist on a higher-level language.<span class="units">3 units</span></p>
         </div>
         <div class="feature-card">
           <h3>EV 105 - Environmental Science</h3>
-          <p>3 units</p>
+          <p>Why the forest is angry, and why you should say “Tabi-tabi po” to it.<span class="units">3 units</span></p>
         </div>
       </div>
     </div>
   </section>
+
 
 </main>
 
@@ -351,10 +498,10 @@
     { t: 'Home', u: 'index.html' },
     { t: 'About', u: 'about.html' },
     { t: 'Admissions: requirements, fees, and deadlines', u: 'admissions.html' },
-    { t: 'Academics: our five engineering programs', u: 'academics.html' },
+    { t: 'Academics: 20 degree programs and 5 special tracks', u: 'academics.html' },
     { t: 'Faculty', u: 'faculty.html' },
     { t: 'Student Life: clubs, events, and the photo gallery', u: 'student-life.html' },
-    { t: 'News: Bulan Night, Alamat writing contest, and Bayani Fest', u: 'news.html' },
+    { t: 'News: Engineering Week, Sarimanok Innovation Fair, and campus creature reports', u: 'news.html' },
     { t: 'Contact', u: 'contact.html' }
   ];
   const form = document.getElementById('siteSearch');

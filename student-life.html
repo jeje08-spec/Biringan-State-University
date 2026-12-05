@@ -35,6 +35,14 @@
     65% { transform: translate(calc(var(--lx) * 0.65), calc(var(--ly) * 0.68)) rotate(380deg); } 90% { opacity: 0.9; } 100% { transform: translate(var(--lx), var(--ly)) rotate(560deg); opacity: 0; } }
   @media (prefers-reduced-motion: reduce) { .alive * { animation: none !important; } .alive .wind, .alive .leaf, .alive .ember, .alive .shoot { display: none; } }
 </style>
+<style>
+  body.student-life .gallery-card figcaption { display: block; text-align: center; }
+  body.student-life .gallery-card figcaption::before { display: none; }
+  .gallery-card figcaption strong { display: block; }
+  .gallery-card figcaption br { display: none; }
+  .gallery-card figcaption { text-transform: none !important; letter-spacing: normal !important; font-weight: normal !important; }
+  .gallery-card figcaption strong { text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 4px; }
+</style>
 </head>
 <body class="student-life">
 <!-- Living background effects (HTML and CSS only) -->
@@ -237,8 +245,8 @@
       <a href="index.html">Home</a> / Student Life
     </nav>
     <div class="page-eyebrow">Student Life</div>
-    <h1>Student Life</h1>
-    <p>Clubs, events, and the friendships that last long after graduation.</p>
+    <h1>Find your people</h1>
+    <p>Clubs, events, and friendships that last long after graduation, or until someone gets eaten.</p>
   </div>
   <div class="page-hero-art" aria-hidden="true"></div>
 </div>
@@ -250,22 +258,22 @@
     <div class="wrap">
       <div class="sec-head">
         <div class="eyebrow">Organizations and Clubs</div>
-        <h2>Find your people</h2>
+        <h2>Join the barkada</h2>
       </div>
       <div class="info-grid">
         <article class="info-card">
           <img src="robotics.jpg" alt="Robotics Guild members building a machine">
           <div class="info-body">
             <h3>Robotics Guild</h3>
-            <p>Build machines for the national competitions.</p>
+            <p>Build machines for national competitions. Our robots once ran on restless souls. We have since switched to batteries, mostly.</p>
             <a class="info-link" href="#">Learn more</a>
           </div>
         </article>
         <article class="info-card">
           <img src="aerialdrones.jpg" alt="Members flying drones over a field">
           <div class="info-body">
-            <h3>Kapisanan ng Mananaggal</h3>
-            <p>Flying lab for drones and aerial mapping.</p>
+            <h3>Kapisanan ng Manananggal</h3>
+            <p>Our flying club for drones and aerial mapping. Members meet at midnight on the roof. Bring your own garlic.</p>
             <a class="info-link" href="#">Learn more</a>
           </div>
         </article>
@@ -280,7 +288,7 @@
         <div class="eyebrow">Events and Activities</div>
         <h2>All year long</h2>
       </div>
-      <p style="max-width: 680px;">Annual Pagtitipon, Engineering Week, and the Sarimanok Innovation Fair bring the whole university together.</p>
+      <p style="max-width: 680px;">The Annual Pagtitipon, Engineering Week, and the Sarimanok Innovation Fair bring the whole university together. Highlight of the year: the “Run from the Aswang” 5K, with all proceeds going to the scholarship fund.</p>
     </div>
   </section>
 
@@ -294,15 +302,15 @@
       <div class="cards gallery-grid" style="margin-top: 36px;">
         <figure class="feature-card gallery-card">
           <img src="library.jpg" alt="Students at a campus library">
-          <figcaption>Library</figcaption>
+          <figcaption><strong>Library</strong><br>Where we study. The books bite back.</figcaption>
         </figure>
         <figure class="feature-card gallery-card">
           <img src="cafeteria.jpg" alt="Students in the cafeteria">
-          <figcaption>Cafeteria</figcaption>
+          <figcaption><strong>Cafeteria</strong><br>Where we eat. The food bites back.</figcaption>
         </figure>
         <figure class="feature-card gallery-card">
           <img src="hallway.jpg" alt="Students in the hallway">
-          <figcaption>Hallway</figcaption>
+          <figcaption><strong>Hallway</strong><br>Where we walk. The shadows bite back.</figcaption>
         </figure>
       </div>
     </div>
@@ -332,10 +340,10 @@
     { t: 'Home', u: 'index.html' },
     { t: 'About', u: 'about.html' },
     { t: 'Admissions: requirements, fees, and deadlines', u: 'admissions.html' },
-    { t: 'Academics: our five engineering programs', u: 'academics.html' },
+    { t: 'Academics: 20 degree programs and 5 special tracks', u: 'academics.html' },
     { t: 'Faculty', u: 'faculty.html' },
     { t: 'Student Life: clubs, events, and the photo gallery', u: 'student-life.html' },
-    { t: 'News: Bulan Night, Alamat writing contest, and Bayani Fest', u: 'news.html' },
+    { t: 'News: Engineering Week, Sarimanok Innovation Fair, and campus creature reports', u: 'news.html' },
     { t: 'Contact', u: 'contact.html' }
   ];
   const form = document.getElementById('siteSearch');
